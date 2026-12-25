@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ABI Fish Pets — Nepal's premium aquarium marketplace. Freshwater fish, birds , aquarium equipment and food & accessories.">
+<title>ABI Fish Pets — Premium Aquarium Marketplace Nepal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SLIM TOP BAR -->
+<div class="topbar">ABI Fish Pets — Nepal's Premium Aquarium Marketplace</div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <a href="#/" class="logo" aria-label="ABI Fish Pets Home">
+      <img src="logo1.png" alt="ABI Fish Pets" class="logo-img">
+      <span class="logo-text">
+        ABI Fish Pets
+        <small>Aquarium Marketplace</small>
+      </span>
+    </a>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="accountBtn" aria-label="Account" title="Account">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+          <circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>
+        </svg>
+      </button>
+      <button class="icon-btn" id="cartBtn" aria-label="Shopping Cart" title="Cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+          <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+          <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/>
+        </svg>
+        <span class="badge" id="cartBadge" data-count="0"></span>
+      </button>
+    </div>
+  </div>
+</header>
+<main>
+
+  <!-- ==================== HOME VIEW ==================== -->
+  <div id="viewHome">
+
+
+    <!-- BANNER 1: Auto-Swiping Hero Banner -->
+<section class="banner" id="heroBanner">
+  <div class="banner__slides" id="heroSlides">
+     <div class="banner__slide"
+         style="background-image:url('https://i.ibb.co/k6v4tHTL/logo1.png')"></div>
+    <div class="banner__slide active"
+         style="background-image:url('https://i.ibb.co/35QcBCvB/IMG-20261224-094335.jpg')"></div>
+    <div class="banner__slide"
+         style="background-image:url('https://i.ibb.co/svM7F4bR/IMG-20261224-094355.jpg')"></div>
+    <div class="banner__slide"
+         style="background-image:url('https://i.ibb.co/xSXWvqjX/IMG-20261224-192727-698.jpg')"></div>
+    <div class="banner__slide"
+         style="background-image:url('https://i.ibb.co/qMBRFMPW/IMG-20261224-094620.jpg')"></div>
+          <div class="banner__slide"
+         style="background-image:url('https://i.ibb.co/qMBRFMPW/IMG-20261224-094620.jpg')"></div>
+  </div>
+
+  <div class="banner-content">
+    <h2>Birds &amp; Freshwater Fish Selects</h2>
+    <p>Healthy Fish, Beautiful Birds &amp; Premium Aquarium Essentials Delivered In Nepal</p>
+    <a href="#/category/birds" class="pill-cta">&raquo;</a>
+    <div class="banner-dots" aria-label="Banner slides">
+      <span class="active" data-slide="0"></span>
+      <span data-slide="1"></span>
+      <span data-slide="2"></span>
+      <span data-slide="3"></span>
+    </div>
+  </div>
+</section>
+    <!-- BANNER 2: "Why ABI Aquarium?" Split Showcase (Screenshot 1 Middle) -->
+<div class="banner-split__visual" id="splitVisual">
+  <!-- Slide 1 -->
+  <div class="split-slide active">
+    <video class="aquarium-video" autoplay muted loop playsinline preload="metadata"
+           poster="https://images.unsplash.com/photo-1583212292454-1fe6229603b7?auto=format&fit=crop&w=900&q=75">
+      <source src="greatpic.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="split-slide">
+    <video class="aquarium-video" muted loop playsinline preload="metadata"
+           poster="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=75">
+      <source src="tetravideo.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="split-slide">
+    <video class="aquarium-video" muted loop playsinline preload="metadata"
+           poster="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=75">
+      <source src="arowona.mp4" type="video/mp4">
+    </video>
+  </div>
+    <!-- Slide 4-->
+  <div class="split-slide">
+    <video class="aquarium-video" muted loop playsinline preload="metadata"
+           poster="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=75">
+      <source src="group.mp4" type="video/mp4">
+    </video>
+  </div>
+      <!-- Slide 5-->
+  <div class="split-slide">
+    <video class="aquarium-video" muted loop playsinline preload="metadata"
+           poster="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=75">
+      <source src="oranda.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <!-- Slide 6 -->
+  <div class="split-slide">
+    <video class="aquarium-video" muted loop playsinline preload="metadata"
+           poster="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=75">
+      <source src="blackpigeon.mp4" type="video/mp4">
+    </video>
+  </div>
+</div>
+<!-- 4 MAIN CATEGORIES (MAN Full-Width Stacked Banner Style) -->
+<section class="category-banners-section" aria-labelledby="catHeading">
+  <div class="section-title" style="padding: 36px 16px 20px; margin: 0;">
+    <span class="section-title__eyebrow">~ Shop By Category ~</span>
+    <h2 class="section-title__main" id="catHeading">Explore Our Categories</h2>
+    <p class="section-title__sub">Select a category </p>
+  </div>
+
+  <div class="category-banner-stack">
+    <!-- 1. Freshwater -->
+    <a class="category-banner" href="#/category/freshwater"
+       style="background-image:url('https://i.ibb.co/MxWMY9KG/IMG-20261224-191717.jpg')">
+      <div class="category-banner__content">
+        <h3>Freshwater Fish</h3>
+        <p>Goldfish, Betta, Guppy &amp; more</p>
+        <span class="pill-cta">&raquo;</span>
+      </div>
+    </a>
+
+<!-- 2. Birds -->
+<a class="category-banner" href="#/category/birds"
+   style="background-image:url('https://i.ibb.co/KcYwCTpT/IMG-20261224-174537-614.jpg')">
+  <div class="category-banner__content">
+    <h3>Birds</h3>
+    <p>Parrots, Budgies, Pigeon &amp; more</p>
+    <span class="pill-cta">&raquo;</span>
+  </div>
+</a>
+
+    <!-- 3. Equipment -->
+    <a class="category-banner" href="#/category/equipment"
+       style="background-image:url('https://i.ibb.co/4nKfnz96/Spruce-Starting-A-Saltwater-Aquarium-Checklist-2925686-V1-7c7d2aa99d21402bb23365e8ac48080a.png ')">
+      <div class="category-banner__content">
+        <h3>Aquarium Equipment</h3>
+        <p>Filters, Lights, Pumps &amp; Tanks</p>
+        <span class="pill-cta">&raquo;</span>
+      </div>
+    </a>
+
+    <!-- 4. Food & Accessories -->
+    <a class="category-banner" href="#/category/food"
+       style="background-image:url('https://images.unsplash.com/photo-1535591273668-578e31182c4f?auto=format&fit=crop&w=1200&q=80')">
+      <div class="category-banner__content">
+        <h3>Food &amp; Accessories</h3>
+        <p>Feeds, Conditioners &amp; Decor</p>
+        <span class="pill-cta">&raquo;</span>
+      </div>
+    </a>
+  </div>
+</section>
+    <!-- SPECIAL PRODUCTS SECTION (Replaces Aquarium Guide, Admin Managed) -->
+    <section class="section" id="specialSection" aria-labelledby="specialHeading">
+      <div class="section-title">
+        <span class="section-title__eyebrow">~ Special Products ~</span>
+        <h2 class="section-title__main" id="specialHeading">Monthly Offers</h2>
+        <p class="section-title__sub">Our special products — featured by admin.</p>
+      </div>
+
+      <div class="product-grid" id="specialGrid"></div>
+    </section>
+  </div>
+
+  <!-- ==================== CATEGORY VIEW ==================== -->
+  <div id="viewCategory" hidden>
+    <div class="category-view-header">
+      <div class="category-view-header__inner">
+        <div>
+          <button class="back-btn" id="backBtn">← Back to Home</button>
+          <h1 class="category-view-title" id="catViewTitle" style="margin-top:10px">Category</h1>
+          <p class="category-view-count" id="catViewCount"></p>
+        </div>
+      </div>
+    </div>
+    <div class="category-view-body">
+      <div class="product-grid" id="categoryGrid"></div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+    <div class="footer-inner">
+    <div class="footer-col">
+      <h4>ABI Fish Pets</h4>
+      <p>Nepal's premium aquarium marketplace connecting hobbyists with verified local sellers.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Categories</h4>
+      <a href="#/category/freshwater">Freshwater Fish</a>
+      <a href="#/category/birds">birds</a>
+      <a href="#/category/equipment">Aquarium Equipment</a>
+      <a href="#/category/food">Food &amp; Accessories</a>
+    </div>
+    <div class="footer-col">
+      <h4>Panels</h4>
+      <a href="seller.html">Seller Panel</a>
+    </div>
+    <div class="footer-col">
+      <h4>Location</h4>
+      <p>Kathmandu, Nepal</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © <span id="year"></span> ABI-Fish-Pets. We're here for you!!
+  </div>
+</footer>
+
+<!-- ==================== FLOATING MOBILE MENU BUTTON ==================== -->
+<button class="floating-menu-btn" id="floatingMenuBtn" aria-label="Open Menu">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round">
+    <path d="M4 6h16M4 12h16M4 18h16"/>
+  </svg>
+</button>
+
+<!-- FLOATING SCROLL TOP BUTTON -->
+<button class="floating-top-btn" id="floatingTopBtn" aria-label="Scroll to top">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+    <path d="M18 15l-6-6-6 6"/>
+  </svg>
+</button>
+
+<!-- ==================== MOBILE BOTTOM SHEET MENU ==================== -->
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <div class="mobile-menu__panel">
+    <div class="mobile-menu__head">
+      <span class="mobile-menu__title">ABI Fish Pets Menu</span>
+      <button class="icon-btn" id="mobileClose" aria-label="Close menu">✕</button>
+    </div>
+    <a class="mobile-menu__link" href="#/">Home <span>→</span></a>
+    <a class="mobile-menu__link" href="#/category/freshwater">Freshwater Fish <span>→</span></a>
+    <a class="mobile-menu__link" href="#/category/birds">birds<span>→</span></a>
+    <a class="mobile-menu__link" href="#/category/equipment">Aquarium Equipment <span>→</span></a>
+    <a class="mobile-menu__link" href="#/category/food">Food &amp; Accessories <span>→</span></a>
+    <div class="mobile-menu__divider"></div>
+    <a class="mobile-menu__link" href="seller.html">Seller Panel <span>↗</span></a>
+  </div>
+</div>
+
+<!-- ==================== CART DRAWER ==================== -->
+<aside class="drawer" id="cartDrawer" aria-hidden="true" aria-label="Shopping Cart">
+  <div class="drawer__panel">
+    <div class="drawer__head">
+      <span class="drawer__title">Your Cart</span>
+      <button class="icon-btn" data-close-drawer aria-label="Close cart">✕</button>
+    </div>
+    <div class="drawer__body" id="cartBody"></div>
+    <div class="drawer__foot" id="cartFoot"></div>
+  </div>
+</aside>
+
+<!-- ==================== PRODUCT DETAIL MODAL ==================== -->
+<div class="modal" id="productModal" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="modal__panel">
+    <div class="modal__head">
+      <span class="modal__title" id="productModalTitle">Product Details</span>
+      <button class="icon-btn" data-close-modal aria-label="Close">✕</button>
+    </div>
+    <div class="modal__body" id="productModalBody"></div>
+  </div>
+</div>
+
+<!-- ==================== CHECKOUT MODAL ==================== -->
+<div class="modal" id="checkoutModal" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="modal__panel" style="max-width:580px">
+    <div class="modal__head">
+      <span class="modal__title">Checkout</span>
+      <button class="icon-btn" data-close-modal aria-label="Close">✕</button>
+    </div>
+    <div class="modal__body" id="checkoutBody"></div>
+  </div>
+</div>
+
+<!-- ==================== LOGIN / REGISTER MODAL ==================== -->
+<div class="modal" id="authModal" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="modal__panel" style="max-width:420px">
+    <div class="modal__head">
+      <span class="modal__title" id="authTitle">sign in</span>
+      <button class="icon-btn" data-close-modal aria-label="Close">✕</button>
+    </div>
+    <div class="modal__body" id="authBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<!-- ==================== PREMIUM WELCOME POPUP ==================== -->
+<div class="modal" id="welcomePopup" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="modal__panel welcome-popup__panel">
+
+    <button class="welcome-popup__close" id="welcomeCloseBtn" type="button" aria-label="Close popup">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+        <path d="M18 6L6 18M6 6l12 12"/>
+      </svg>
+    </button>
+
+    <div class="welcome-popup__glow" aria-hidden="true"></div>
+
+    <div class="welcome-popup__body">
+      <div class="welcome-popup__logo-wrap">
+        <img src="logo1.png" alt="ABI Fish Pets" class="welcome-popup__logo">
+      </div>
+
+      <span class="welcome-popup__eyebrow">WELCOME TO</span>
+      <h2 class="welcome-popup__title">ABI Fish Pets</h2>
+
+      <p class="welcome-popup__text">
+        &ldquo;Discover healthy fish, beautiful birds &amp; premium aquarium essentials from trusted sellers across Nepal.&rdquo;
+      </p>
+
+      <div class="welcome-popup__actions">
+        <button class="welcome-popup__cta" id="welcomeShopBtn" type="button">
+          <span>Explore Now</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14M13 6l6 6-6 6"/>
+          </svg>
+        </button>
+
+        <button class="welcome-popup__skip" id="welcomeLaterBtn" type="button">
+          skip
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>
+<!-- ==================== SPECIAL PRODUCTS AUTO-SWIPE (5 sec) ==================== -->
+<script>
+(function () {
+  let timer = null;
+  let index = 0;
+
+  function initSpecialAutoSwipe() {
+    const grid = document.getElementById('specialGrid');
+    if (!grid) return;
+
+    const cards = grid.querySelectorAll('.product-card');
+    if (cards.length <= 1) return;
+
+    let dotsEl = document.getElementById('specialDots');
+    if (!dotsEl) {
+      dotsEl = document.createElement('div');
+      dotsEl.id = 'specialDots';
+      dotsEl.className = 'special-dots';
+      grid.parentNode.insertBefore(dotsEl, grid.nextSibling);
+    }
+
+    dotsEl.innerHTML = Array.from(cards).map((_, i) =>
+      `<span class="${i === 0 ? 'active' : ''}" data-i="${i}"></span>`
+    ).join('');
+
+    const dots = dotsEl.querySelectorAll('span');
+
+    function updateDots(i) {
+      dots.forEach((d, idx) => d.classList.toggle('active', idx === i));
+    }
+
+    function goTo(i) {
+      index = (i + cards.length) % cards.length;
+      const card = cards[index];
+      const left = card.offsetLeft - (grid.clientWidth - card.offsetWidth) / 2;
+      grid.scrollTo({ left, behavior: 'smooth' });
+      updateDots(index);
+    }
+
+    dots.forEach((dot, i) => {
+      dot.addEventListener('click', () => {
+        goTo(i);
+        restart();
+      });
+    });
+
+    function restart() {
+      clearInterval(timer);
+      timer = setInterval(() => goTo(index + 1), 3000);
+    }
+
+    // Finger le touch garda timer pause, chhodepachi resume
+    grid.addEventListener('touchstart', () => clearInterval(timer), { passive: true });
+    grid.addEventListener('touchend', () => restart(), { passive: true });
+
+    restart();
+  }
+
+  function start() {
+    const grid = document.getElementById('specialGrid');
+    if (!grid) return;
+
+    clearInterval(timer);
+    initSpecialAutoSwipe();
+
+    // Firebase bata products load bhaye pachi feri auto-init
+    new MutationObserver(() => {
+      clearInterval(timer);
+      initSpecialAutoSwipe();
+    }).observe(grid, { childList: true });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+  } else {
+    start();
+  }
+})();
+</script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
