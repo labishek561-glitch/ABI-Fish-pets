@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seller Panel — ABI Fish Pets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+
+<!-- ==================== AUTH SCREEN ==================== -->
+<div class="auth-screen" id="authScreen">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <div class="auth-brand__mark auth-brand__mark--logo">
+  <img src="logo1.png" alt="ABI Fish Pets Logo">
+</div>
+      <div class="auth-brand__text">
+        ABI Fish Pets
+        <small>Seller Panel</small>
+      </div>
+    </div>
+
+    <h1 id="authHeading">Seller Sign In</h1>
+    <p class="sub" id="authSub">Sign in with your seller account to manage products, stock and orders.</p>
+
+    <form id="authForm" novalidate>
+      <div class="form-group">
+        <label for="shopNameField" id="shopNameLabel" hidden>Shop / Business Name</label>
+        <input id="shopNameField" type="text" placeholder="Your shop name" hidden>
+      </div>
+      <div class="form-group">
+        <label for="sellerNameField" id="sellerNameLabel" hidden>Your Name</label>
+        <input id="sellerNameField" type="text" placeholder="Full name" hidden>
+      </div>
+      <div class="form-group">
+        <label for="sellerPhoneField" id="sellerPhoneLabel" hidden>Phone Number</label>
+        <input id="sellerPhoneField" type="tel" placeholder="98XXXXXXXX" hidden>
+      </div>
+      <div class="form-group">
+        <label for="authEmail">Email</label>
+        <input id="authEmail" type="email" required autocomplete="email" placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label for="authPassword">Password</label>
+        <input id="authPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters">
+      </div>
+
+      <div id="authError" class="badge badge--rejected" style="width:100%;justify-content:center;padding:10px 12px;border-radius:10px;margin-bottom:12px" hidden></div>
+<div style="text-align:right;margin-bottom:10px">
+  <button type="button" id="forgotPasswordBtn"
+          style="color:var(--ocean);font-size:0.82rem;font-weight:700">
+    Forgot password?
+  </button>
+</div>
+      <button type="submit" class="btn btn-primary btn-block" id="authSubmitBtn">Sign In</button>
+      <p style="text-align:center;font-size:0.84rem;color:var(--text-2);margin-top:14px">
+        <span id="authSwitchText">New seller?</span>
+        <button type="button" id="authSwitchBtn" style="color:var(--ocean);font-weight:700">Create seller account</button>
+      </p>
+    </form>
+  </div>
+</div>
+
+<!-- ==================== APP SHELL ==================== -->
+<div class="app-shell" id="appShell" hidden>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar__brand">
+     <div class="sidebar__brand-mark auth-brand__mark--logo">
+  <img src="logo1.png" alt="ABI Fish Pets Logo">
+</div>
+      <div class="sidebar__brand-text">
+        ABI Fish Pets
+        <small>Seller Panel</small>
+      </div>
+    </div>
+
+    <button class="sidebar__link active" data-tab="overview">📊 Overview</button>
+    <button class="sidebar__link" data-tab="products">📦 My Products</button>
+    <button class="sidebar__link" data-tab="add">➕ Add Product</button>
+    <button class="sidebar__link" data-tab="orders">🧾 Orders</button>
+    <button class="sidebar__link" data-tab="earnings">💰 Earnings &amp; Withdrawals</button>
+    <button class="sidebar__link" data-tab="profile">👤 Shop Profile</button>
+
+    <div class="sidebar__spacer"></div>
+    <a class="sidebar__link" href="index.html">🏠 View Customer Site</a>
+    <div class="sidebar__user">
+      <strong id="sidebarEmail">—</strong>
+      <span id="sidebarShop">—</span>
+    </div>
+    <button class="sidebar__link" id="signOutBtn">🚪 Sign Out</button>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <!-- MAIN -->
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar__left">
+        <button class="topbar__menu" id="sidebarToggle" aria-label="Menu">☰</button>
+        <div class="topbar__title" id="topbarTitle">Overview</div>
+      </div>
+      <div class="topbar__actions">
+        <a href="index.html" class="btn btn-ghost btn-sm">↗ Marketplace</a>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- ============ TAB: OVERVIEW ============ -->
+      <section id="tab-overview">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-card__label">Total Products</div>
+            <div class="stat-card__value" id="statTotalProducts">0</div>
+            <div class="stat-card__sub" id="statTotalProductsSub">All listings</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__label">Approved</div>
+            <div class="stat-card__value" id="statApproved">0</div>
+            <div class="stat-card__sub">Live on marketplace</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__label">Pending Approval</div>
+            <div class="stat-card__value" id="statPending">0</div>
+            <div class="stat-card__sub">Waiting for admin</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__label">Order Revenue</div>
+            <div class="stat-card__value" id="statRevenue">Rs 0</div>
+            <div class="stat-card__sub" id="statRevenueSub">From your orders</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel__head">
+            <div class="panel__title">Recent Orders</div>
+            <button class="btn btn-ghost btn-sm" data-goto="orders">View all →</button>
+          </div>
+          <div class="panel__body" id="overviewRecentOrders"></div>
+        </div>
+      </section>
+
+      <!-- ============ TAB: MY PRODUCTS ============ -->
+      <section id="tab-products" hidden>
+        <div class="panel">
+          <div class="panel__head">
+            <div class="panel__title">My Products</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <input id="productSearch" class="panel-search" type="search" placeholder="Search my products…">
+              <button class="btn btn-primary btn-sm" data-goto="add">+ Add Product</button>
+            </div>
+          </div>
+          <div class="tabs" style="padding:14px 20px 0">
+            <button class="tab active" data-filter="all">All</button>
+            <button class="tab" data-filter="pending">Pending</button>
+            <button class="tab" data-filter="approved">Approved</button>
+            <button class="tab" data-filter="rejected">Rejected</button>
+          </div>
+          <div class="panel__body">
+            <div class="table-wrap" id="productsTableWrap"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TAB: ADD / EDIT PRODUCT ============ -->
+      <section id="tab-add" hidden>
+        <div class="panel">
+          <div class="panel__head">
+            <div class="panel__title" id="productFormTitle">Add New Product</div>
+          </div>
+          <div class="panel__body">
+            <form id="productForm" novalidate>
+              <input type="hidden" id="editProductId">
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="pName">Product Name *</label>
+                  <input id="pName" type="text" required placeholder="e.g. Red Oranda Goldfish 3 inch">
+                </div>
+                <div class="form-group">
+                  <label for="pCategory">Category *</label>
+                  <select id="pCategory" required>
+                    <option value="freshwater">Freshwater Fish</option>
+                 <option value="birds">Birds</option>
+                    <option value="equipment">Aquarium Equipment</option>
+                    <option value="food">Food &amp; Accessories</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="pPrice">Price (NPR) *</label>
+                  <input id="pPrice" type="number" min="0" step="1" required placeholder="e.g. 1500">
+                </div>
+                <div class="form-group">
+                  <label for="pStock">Stock Quantity *</label>
+                  <input id="pStock" type="number" min="0" step="1" required placeholder="e.g. 10">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="pDescription">Description *</label>
+                <textarea id="pDescription" required placeholder="Describe the product, health, size, care notes…"></textarea>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="pImageUrl">Image URL (optional if uploading file below)</label>
+                  <input id="pImageUrl" type="url" placeholder="https://…">
+                </div>
+                <div class="form-group">
+                  <label for="pImageFile">Or Upload Image (auto-compressed)</label>
+                  <input id="pImageFile" type="file" accept="image/*">
+                </div>
+              </div>
+              <div id="pImagePreviewWrap" hidden>
+                <img id="pImagePreview" class="img-preview" alt="Preview">
+              </div>
+
+              <!-- Live fish / optional details -->
+              <div class="form-row" style="margin-top:14px">
+                <div class="form-group">
+                  <label for="pBreed">Breed / Species (optional)</label>
+                  <input id="pBreed" type="text" placeholder="e.g. Oranda">
+                </div>
+                <div class="form-group">
+                  <label for="pSize">Size (optional)</label>
+                  <input id="pSize" type="text" placeholder="e.g. 3–4 inches">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="pTemperament">Temperament (optional)</label>
+                  <input id="pTemperament" type="text" placeholder="e.g. Peaceful">
+                </div>
+                <div class="form-group">
+                  <label for="pWater">Water Requirements (optional)</label>
+                  <input id="pWater" type="text" placeholder="e.g. 22–26°C, pH 6.8–7.5">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="pCareLevel">Care Level (optional)</label>
+                <input id="pCareLevel" type="text" placeholder="e.g. Easy / Moderate">
+              </div>
+
+              <div id="productFormError" class="badge badge--rejected" style="width:100%;justify-content:center;padding:10px;border-radius:10px;margin:8px 0" hidden></div>
+
+              <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+                <button type="submit" class="btn btn-primary" id="productSubmitBtn">Submit for Approval</button>
+                <button type="button" class="btn btn-ghost" id="productCancelBtn" hidden>Cancel Edit</button>
+              </div>
+              <p style="font-size:0.78rem;color:var(--text-muted);margin-top:10px">
+                New products are submitted as <strong>Pending</strong> and appear on the customer marketplace only after admin approval.
+              </p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TAB: ORDERS ============ -->
+      <section id="tab-orders" hidden>
+        <div class="panel">
+          <div class="panel__head">
+            <div class="panel__title">Orders containing my products</div>
+          </div>
+          <div class="panel__body">
+            <div class="table-wrap" id="ordersTableWrap"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TAB: EARNINGS ============ -->
+      <section id="tab-earnings" hidden>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-card__label">Total Sales</div>
+            <div class="stat-card__value" id="earnTotalSales">Rs 0</div>
+            <div class="stat-card__sub">All order items</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__label">Paid Out</div>
+            <div class="stat-card__value" id="earnPaidOut">Rs 0</div>
+            <div class="stat-card__sub">Approved withdrawals</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__label">Available Balance</div>
+            <div class="stat-card__value" id="earnAvailable">Rs 0</div>
+            <div class="stat-card__sub">Ready to withdraw</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel__head">
+            <div class="panel__title">Request Withdrawal</div>
+          </div>
+          <div class="panel__body">
+            <form id="withdrawForm">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="wAmount">Amount (NPR) *</label>
+                  <input id="wAmount" type="number" min="1" step="1" required placeholder="Enter amount">
+                </div>
+                <div class="form-group">
+                  <label for="wMethod">Method *</label>
+                  <select id="wMethod" required>
+                    <option value="esewa">eSewa</option>
+                    <option value="khalti">Khalti</option>
+                    <option value="bank">Bank Transfer</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="wAccount">Account / Phone / Bank Details *</label>
+                <input id="wAccount" type="text" required placeholder="e.g. 98XXXXXXXX or bank account number">
+              </div>
+              <button type="submit" class="btn btn-primary">Submit Withdrawal Request</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel__head">
+            <div class="panel__title">My Withdrawals</div>
+          </div>
+          <div class="panel__body">
+            <div class="table-wrap" id="withdrawalsTableWrap"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TAB: PROFILE ============ -->
+      <section id="tab-profile" hidden>
+        <div class="panel">
+          <div class="panel__head">
+            <div class="panel__title">Shop Profile</div>
+          </div>
+          <div class="panel__body">
+            <form id="profileForm">
+              <div class="form-group">
+                <label for="profEmail">Email (login)</label>
+                <input id="profEmail" type="email" disabled>
+              </div>
+              <div class="form-group">
+                <label for="profShop">Shop / Business Name</label>
+                <input id="profShop" type="text" placeholder="Your shop name">
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="profName">Owner Name</label>
+                  <input id="profName" type="text" placeholder="Full name">
+                </div>
+                <div class="form-group">
+                  <label for="profPhone">Phone Number</label>
+                  <input id="profPhone" type="tel" placeholder="98XXXXXXXX">
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">Save Profile</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ==================== EDIT PRODUCT MODAL ==================== -->
+<div class="modal" id="editModal" aria-hidden="true">
+  <div class="modal__panel">
+    <div class="modal__head">
+      <div class="modal__title" id="editModalTitle">Edit Product</div>
+      <button class="modal__close" data-close-modal>✕</button>
+    </div>
+    <div class="modal__body">
+      <form id="editProductForm" novalidate>
+        <input type="hidden" id="editId">
+
+        <div class="form-group">
+          <label for="editName">Product Name *</label>
+          <input id="editName" type="text" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editCategory">Category *</label>
+            <select id="editCategory" required>
+              <option value="freshwater">Freshwater Fish</option>
+              <option value="birds">birds</option>
+              <option value="equipment">Aquarium Equipment</option>
+              <option value="food">Food &amp; Accessories</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="editPrice">Price (NPR) *</label>
+            <input id="editPrice" type="number" min="0" step="1" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editStock">Stock Quantity *</label>
+            <input id="editStock" type="number" min="0" step="1" required>
+          </div>
+          <div class="form-group">
+            <label for="editImageUrl">Image URL</label>
+            <input id="editImageUrl" type="url">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="editDescription">Description *</label>
+          <textarea id="editDescription" required></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editBreed">Breed / Species</label>
+            <input id="editBreed" type="text">
+          </div>
+          <div class="form-group">
+            <label for="editSize">Size</label>
+            <input id="editSize" type="text">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editTemperament">Temperament</label>
+            <input id="editTemperament" type="text">
+          </div>
+          <div class="form-group">
+            <label for="editWater">Water Requirements</label>
+            <input id="editWater" type="text">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="editCareLevel">Care Level</label>
+          <input id="editCareLevel" type="text">
+        </div>
+
+        <div id="editError" class="badge badge--rejected" style="width:100%;justify-content:center;padding:10px;border-radius:10px;margin:8px 0" hidden></div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button type="submit" class="btn btn-primary" id="editSaveBtn">Save Changes</button>
+          <button type="button" class="btn btn-ghost" data-close-modal>Cancel</button>
+        </div>
+        <p style="font-size:0.78rem;color:var(--text-muted);margin-top:10px">
+          Saving edits to an approved product will re-submit it for admin review.
+        </p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module">
+
+import { initializeApp, getApps, getApp }
+  from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import {
+  getAuth, onAuthStateChanged, signInWithEmailAndPassword,
+  createUserWithEmailAndPassword, signOut,
+  sendPasswordResetEmail
+} from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+import {
+  getFirestore, collection, doc, getDoc, getDocs, setDoc,
+  addDoc, updateDoc, deleteDoc, query, where, serverTimestamp
+} from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+import { firebaseConfig } from './firebase-config.js';
+
+const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+/* ← CHANGE IF NEEDED: collection names in your project */
+const COL_PRODUCTS    = 'products';
+const COL_ORDERS      = 'orders';
+const COL_SELLERS     = 'sellers';
+const COL_WITHDRAWALS = 'withdrawals';
+
+const CAT_LABELS = {
+  freshwater: 'Freshwater Fish',
+  birds:  'birds',
+  equipment:  'Aquarium Equipment',
+  food:       'Food & Accessories'
+};
+
+const PLACEHOLDER_IMG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+    <rect width="400" height="300" fill="#eaf4fb"/>
+    <text x="50%" y="50%" text-anchor="middle" fill="#8299ab" font-size="16" font-family="Arial">No Image</text>
+  </svg>`
+);
+
+/* ---------- STATE ---------- */
+let currentUser = null;
+let sellerDoc = null;
+let myProducts = [];
+let myOrders = [];
+let myWithdrawals = [];
+let productFilter = 'all';
+let productSearch = '';
+
+/* ---------- UTILS ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c =>
+  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const npr = (n) => (Number(n) || 0).toLocaleString('en-IN', { maximumFractionDigits: 0 });
+
+let toastTimer;
+function toast(msg) {
+  const el = $('#toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+}
+
+/* ---------- SAFE QUERY (handles missing indexes) ---------- */
+async function safeFetchProductsBySeller(uid) {
+  try {
+    const q = query(
+      collection(db, COL_PRODUCTS),
+      where('sellerId', '==', uid)
+    );
+    const snap = await getDocs(q);
+    return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  } catch (err) {
+    console.error('[seller] products load failed:', err);
+    return [];
+  }
+}
+async function safeFetchAllOrders() {
+  try {
+    const snap = await getDocs(collection(db, COL_ORDERS));
+    return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  } catch (err) {
+    console.error('[seller] orders load failed:', err);
+    return [];
+  }
+}
+
+async function safeFetchWithdrawals(uid) {
+  try {
+    const q = query(collection(db, COL_WITHDRAWALS), where('sellerId', '==', uid));
+    const snap = await getDocs(q);
+    return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  } catch (err) {
+    try {
+      const snap = await getDocs(collection(db, COL_WITHDRAWALS));
+      return snap.docs.map(d => ({ id: d.id, ...d.data() }))
+        .filter(w => w.sellerId === uid);
+    } catch (e2) {
+      return [];
+    }
+  }
+}
+
+/* ---------- AUTH UI ---------- */
+let authMode = 'login';
+
+function setAuthMode(mode) {
+  authMode = mode;
+  const isLogin = mode === 'login';
+
+  $('#authHeading').textContent = isLogin ? 'Seller Sign In' : 'Create Seller Account';
+  $('#authSub').textContent = isLogin
+    ? 'Sign in with your seller account to manage products, stock and orders.'
+    : 'Register your shop to start listing aquarium products.';
+
+  $('#shopNameField').hidden = isLogin;
+  $('#shopNameLabel').hidden = isLogin;
+  $('#sellerNameField').hidden = isLogin;
+  $('#sellerNameLabel').hidden = isLogin;
+  $('#sellerPhoneField').hidden = isLogin;
+  $('#sellerPhoneLabel').hidden = isLogin;
+
+  $('#authSubmitBtn').textContent = isLogin ? 'Sign In' : 'Create Account';
+  $('#authSwitchText').textContent = isLogin ? 'New seller?' : 'Already registered?';
+  $('#authSwitchBtn').textContent = isLogin ? 'Create seller account' : 'Sign in';
+  $('#authError').hidden = true;
+}
+
+$('#authSwitchBtn').addEventListener('click', () => {
+  setAuthMode(authMode === 'login' ? 'signup' : 'login');
+});
+document.addEventListener('click', async (e) => {
+  if (e.target.id !== 'forgotPasswordBtn') return;
+
+  const email = $('#authEmail').value.trim().toLowerCase();
+  if (!email) {
+    const errEl = $('#authError');
+    errEl.textContent = 'Please type your email above first, then click Forgot password.';
+    errEl.hidden = false;
+    return;
+  }
+
+  try {
+    await sendPasswordResetEmail(auth, email);
+    const errEl = $('#authError');
+    errEl.textContent = 'Password reset email sent to ' + email + '. Check your inbox (and spam folder).';
+    errEl.hidden = false;
+  } catch (err) {
+    console.error('[seller reset]', err);
+    const errEl = $('#authError');
+    errEl.textContent = err?.code === 'auth/user-not-found'
+      ? 'No account found with that email.'
+      : 'Could not send reset email. Try again.';
+    errEl.hidden = false;
+  }
+});
+$('#authForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const errEl = $('#authError');
+  const btn = $('#authSubmitBtn');
+  errEl.hidden = true;
+
+  const email = $('#authEmail').value.trim().toLowerCase();
+  const password = $('#authPassword').value; // password trim nagarnu — spaces valid hunasakta
+
+  if (!email || !password) {
+    errEl.textContent = 'Please enter email and password.';
+    errEl.hidden = false;
+    return;
+  }
+  if (password.length < 6) {
+    errEl.textContent = 'Password must be at least 6 characters.';
+    errEl.hidden = false;
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = authMode === 'login' ? 'Signing in…' : 'Creating account…';
+
+  try {
+    if (authMode === 'login') {
+      await signInWithEmailAndPassword(auth, email, password);
+    } else {
+      const shopName = $('#shopNameField').value.trim();
+      const name = $('#sellerNameField').value.trim();
+      const phone = $('#sellerPhoneField').value.trim();
+
+      if (!shopName || !name || !phone) {
+        throw new Error('MISSING_PROFILE_FIELDS');
+      }
+
+      const cred = await createUserWithEmailAndPassword(auth, email, password);
+      await setDoc(doc(db, COL_SELLERS, cred.user.uid), {
+        uid: cred.user.uid,
+        email,
+        shopName,
+        name,
+        phone,
+        status: 'active',
+        createdAt: serverTimestamp()
+      });
+    }
+  } catch (err) {
+    console.error('[seller auth]', err);
+    const code = err?.code || '';
+    let msg = 'Authentication failed. Please try again.';
+
+    if (err.message === 'MISSING_PROFILE_FIELDS') {
+      msg = 'Please fill shop name, your name, and phone number.';
+    } else if (code === 'auth/invalid-credential') {
+      msg = 'Invalid email or password. If you do not have an account yet, click "Create seller account" below.';
+    } else if (code === 'auth/user-not-found') {
+      msg = 'No seller account found for this email. Please register first.';
+    } else if (code === 'auth/wrong-password') {
+      msg = 'Incorrect password. Try "Forgot password?" to reset it.';
+    } else if (code === 'auth/email-already-in-use') {
+      msg = 'This email is already registered. Please sign in instead.';
+    } else if (code === 'auth/weak-password') {
+      msg = 'Password is too weak (minimum 6 characters).';
+    } else if (code === 'auth/invalid-email') {
+      msg = 'Please enter a valid email address.';
+    } else if (code === 'auth/too-many-requests') {
+      msg = 'Too many attempts. Please wait a few minutes and try again.';
+    } else if (code === 'auth/network-request-failed') {
+      msg = 'Network error. Check your internet connection.';
+    } else if (code === 'auth/operation-not-allowed') {
+      msg = 'Email/Password sign-in is disabled in Firebase Console. Enable it under Authentication → Sign-in method.';
+    } else if (code === 'auth/user-disabled') {
+      msg = 'This seller account has been disabled. Contact admin.';
+    }
+
+    errEl.textContent = msg;
+    errEl.hidden = false;
+    btn.disabled = false;
+    btn.textContent = authMode === 'login' ? 'Sign In' : 'Create Account';
+  }
+});
+$('#signOutBtn').addEventListener('click', async () => {
+  await signOut(auth);
+});
+
+/* ---------- AUTH STATE ---------- */
+onAuthStateChanged(auth, async (user) => {
+  if (!user) {
+    currentUser = null;
+    sellerDoc = null;
+    $('#authScreen').hidden = false;
+    $('#appShell').hidden = true;
+    setAuthMode('login');
+    return;
+  }
+
+  currentUser = user;
+  $('#authScreen').hidden = true;
+  $('#appShell').hidden = false;
+
+  // Load seller profile (may not exist for older accounts — create fallback display)
+  try {
+    const snap = await getDoc(doc(db, COL_SELLERS, user.uid));
+    if (snap.exists()) {
+      sellerDoc = { id: snap.id, ...snap.data() };
+    } else {
+  sellerDoc = {
+    uid: user.uid,
+    email: user.email,
+    shopName: user.email?.split('@')[0] || 'My Shop',
+    name: '',
+    phone: '',
+    status: 'active'
+  };
+  // Auto-create sellers doc so isSeller() rule passes
+  try {
+    await setDoc(doc(db, COL_SELLERS, user.uid), {
+      ...sellerDoc,
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    });
+  } catch (e) {
+    console.warn('[seller] auto-create seller doc failed:', e);
+  }
+    }
+  } catch (err) {
+    console.warn('[seller] profile fetch failed:', err);
+    sellerDoc = { uid: user.uid, email: user.email, shopName: 'My Shop' };
+  }
+
+  $('#sidebarEmail').textContent = user.email || '—';
+  $('#sidebarShop').textContent = sellerDoc.shopName || '—';
+  $('#profEmail').value = user.email || '';
+  $('#profShop').value = sellerDoc.shopName || '';
+  $('#profName').value = sellerDoc.name || '';
+  $('#profPhone').value = sellerDoc.phone || '';
+
+  await refreshAll();
+});
+
+/* ---------- REFRESH ALL ---------- */
+async function refreshAll() {
+  if (!currentUser) return;
+
+  myProducts = await safeFetchProductsBySeller(currentUser.uid);
+  const allOrders = await safeFetchAllOrders();
+
+  // Orders containing this seller's products
+  const myProductIds = new Set(myProducts.map(p => p.id));
+  myOrders = allOrders.filter(order => {
+    if (order.sellerId === currentUser.uid) return true;
+    if (Array.isArray(order.items)) {
+      return order.items.some(it => myProductIds.has(it.productId));
+    }
+    return false;
+  });
+
+  myWithdrawals = await safeFetchWithdrawals(currentUser.uid);
+
+  renderOverview();
+  renderProductsTable();
+  renderOrdersTable();
+  renderEarnings();
+  renderWithdrawalsTable();
+}
+
+/* ---------- NAVIGATION ---------- */
+function switchTab(tab) {
+  $$('.sidebar__link[data-tab]').forEach(b => {
+    b.classList.toggle('active', b.dataset.tab === tab);
+  });
+  ['overview', 'products', 'add', 'orders', 'earnings', 'profile'].forEach(id => {
+    const el = document.getElementById('tab-' + id);
+    if (el) el.hidden = id !== tab;
+  });
+  const titles = {
+    overview: 'Overview',
+    products: 'My Products',
+    add: 'Add Product',
+    orders: 'Orders',
+    earnings: 'Earnings & Withdrawals',
+    profile: 'Shop Profile'
+  };
+  $('#topbarTitle').textContent = titles[tab] || tab;
+
+  closeSidebarMobile();
+  window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
+$$('.sidebar__link[data-tab]').forEach(btn => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+});
+$$('[data-goto]').forEach(btn => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.goto));
+});
+
+/* Mobile sidebar */
+function openSidebarMobile() {
+  $('#sidebar').classList.add('open');
+  $('#sidebarBackdrop').classList.add('show');
+}
+function closeSidebarMobile() {
+  $('#sidebar').classList.remove('open');
+  $('#sidebarBackdrop').classList.remove('show');
+}
+$('#sidebarToggle').addEventListener('click', openSidebarMobile);
+$('#sidebarBackdrop').addEventListener('click', closeSidebarMobile);
+
+/* ---------- OVERVIEW ---------- */
+function renderOverview() {
+  const total = myProducts.length;
+  const approved = myProducts.filter(p => p.approved === true).length;
+  const pending = myProducts.filter(p => p.approved !== true && p.rejected !== true).length;
+
+  $('#statTotalProducts').textContent = total;
+  $('#statApproved').textContent = approved;
+  $('#statPending').textContent = pending;
+
+  const revenue = myOrders.reduce((sum, o) => {
+    if (o.status === 'cancelled') return sum;
+    if (Array.isArray(o.items)) {
+      const myIds = new Set(myProducts.map(p => p.id));
+      return sum + o.items.reduce((s, it) =>
+        myIds.has(it.productId) ? s + (Number(it.price) || 0) * (Number(it.qty) || 0) : s, 0);
+    }
+    return sum + (Number(o.total) || 0);
+  }, 0);
+
+  $('#statRevenue').textContent = `Rs ${npr(revenue)}`;
+
+  const wrap = $('#overviewRecentOrders');
+  if (!myOrders.length) {
+    wrap.innerHTML = `<div class="empty-state"><h3>No orders yet</h3><p>Your orders will appear here when customers purchase your products.</p></div>`;
+    return;
+  }
+  const recent = [...myOrders].sort((a, b) => ts(b) - ts(a)).slice(0, 5);
+  wrap.innerHTML = `
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead>
+        <tbody>
+          ${recent.map(o => `
+            <tr>
+              <td>#${esc(String(o.id).slice(0, 8).toUpperCase())}</td>
+              <td>${esc(o.customer?.name || '—')}<br><small style="color:var(--text-muted)">${esc(o.customer?.phone || '')}</small></td>
+              <td>Rs ${npr(o.total)}</td>
+              <td>${statusBadge(o.status || 'pending')}</td>
+            </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+function ts(o) {
+  if (o.createdAt?.seconds) return o.createdAt.seconds * 1000;
+  if (o.createdAt) return new Date(o.createdAt).getTime() || 0;
+  return 0;
+}
+
+function statusBadge(status) {
+  const s = String(status || 'pending').toLowerCase();
+  if (s === 'delivered') return `<span class="badge badge--approved">Delivered</span>`;
+  if (s === 'cancelled') return `<span class="badge badge--rejected">Cancelled</span>`;
+  if (s === 'shipped' || s === 'confirmed') return `<span class="badge badge--info">${esc(s)}</span>`;
+  return `<span class="badge badge--pending">${esc(s)}</span>`;
+}
+
+/* ---------- PRODUCTS TABLE ---------- */
+function renderProductsTable() {
+  const wrap = $('#productsTableWrap');
+  if (!wrap) return;
+
+  let list = [...myProducts].sort((a, b) => ts(b) - ts(a));
+
+  if (productFilter === 'pending') {
+    list = list.filter(p => p.approved !== true && p.rejected !== true);
+  } else if (productFilter === 'approved') {
+    list = list.filter(p => p.approved === true);
+  } else if (productFilter === 'rejected') {
+    list = list.filter(p => p.rejected === true);
+  }
+
+  if (productSearch.trim()) {
+    const q = productSearch.trim().toLowerCase();
+    list = list.filter(p =>
+      `${p.name || ''} ${p.category || ''} ${p.description || ''}`.toLowerCase().includes(q)
+    );
+  }
+
+  if (!list.length) {
+    wrap.innerHTML = `<div class="empty-state"><h3>No products found</h3><p>Add a product or change the filter.</p></div>`;
+    return;
+  }
+
+  wrap.innerHTML = `
+    <table class="data">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Category</th>
+          <th>Price</th>
+          <th>Stock</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${list.map(p => {
+          const statusBadgeHtml = p.approved === true
+            ? `<span class="badge badge--approved">Approved</span>`
+            : p.rejected === true
+              ? `<span class="badge badge--rejected">Rejected</span>`
+              : `<span class="badge badge--pending">Pending</span>`;
+          const stock = Number(p.stock) || 0;
+          const stockHtml = stock > 0
+            ? `<span class="badge badge--stock-in">${stock} in stock</span>`
+            : `<span class="badge badge--stock-out">Out of stock</span>`;
+          const specialHtml = p.special === true
+            ? `<span class="badge badge--special">★ Special</span>`
+            : '';
+          return `
+            <tr>
+              <td>
+                <div class="cell-product">
+                  <img src="${esc(p.image || p.img || PLACEHOLDER_IMG)}" alt="">
+                  <div>
+                    <div class="cell-product__name">${esc(p.name || 'Untitled')}</div>
+                    <div class="cell-product__sub">${specialHtml}</div>
+                  </div>
+                </div>
+              </td>
+              <td>${esc(CAT_LABELS[p.category] || p.category || '—')}</td>
+              <td><strong>Rs ${npr(p.price)}</strong></td>
+              <td>${stockHtml}</td>
+              <td>${statusBadgeHtml}${p.rejectionReason ? `<div class="cell-product__sub">${esc(p.rejectionReason)}</div>` : ''}</td>
+              <td>
+                <div class="row-actions">
+                  <button class="btn btn-ghost btn-sm" data-edit="${esc(p.id)}">Edit</button>
+                  <button class="btn btn-danger btn-sm" data-delete="${esc(p.id)}">Delete</button>
+                </div>
+              </td>
+            </tr>`;
+        }).join('')}
+      </tbody>
+    </table>`;
+
+  wrap.querySelectorAll('[data-edit]').forEach(b => {
+    b.addEventListener('click', () => openEditModal(b.dataset.edit));
+  });
+  wrap.querySelectorAll('[data-delete]').forEach(b => {
+    b.addEventListener('click', () => deleteProduct(b.dataset.delete));
+  });
+}
+
+/* Filter tabs */
+$$('#tab-products .tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    $$('#tab-products .tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    productFilter = tab.dataset.filter;
+    renderProductsTable();
+  });
+});
+$('#productSearch').addEventListener('input', (e) => {
+  productSearch = e.target.value;
+  renderProductsTable();
+});
+
+/* ---------- ADD PRODUCT FORM ---------- */
+let uploadedImageData = null;
+
+$('#pImageFile').addEventListener('change', async (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  try {
+    uploadedImageData = await compressImageToDataUrl(file);
+    $('#pImagePreview').src = uploadedImageData;
+    $('#pImagePreviewWrap').hidden = false;
+    $('#pImageUrl').value = '';
+  } catch (err) {
+    console.error(err);
+    toast('Image processing failed');
+  }
+});
+
+$('#pImageUrl').addEventListener('input', () => {
+  const url = $('#pImageUrl').value.trim();
+  if (url) {
+    $('#pImagePreview').src = url;
+    $('#pImagePreviewWrap').hidden = false;
+    uploadedImageData = null;
+  }
+});
+
+function compressImageToDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const maxW = 900;
+        const scale = Math.min(1, maxW / img.width);
+        const w = Math.round(img.width * scale);
+        const h = Math.round(img.height * scale);
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', 0.78));
+      };
+      img.onerror = reject;
+      img.src = reader.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+$('#productForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const errEl = $('#productFormError');
+  const btn = $('#productSubmitBtn');
+  errEl.hidden = true;
+
+  const name = $('#pName').value.trim();
+  const category = $('#pCategory').value;
+  const price = Number($('#pPrice').value);
+  const stock = Number($('#pStock').value);
+  const description = $('#pDescription').value.trim();
+  const imageUrl = $('#pImageUrl').value.trim();
+  const image = imageUrl || uploadedImageData || '';
+
+  if (!name || !description) {
+    errEl.textContent = 'Product name and description are required.';
+    errEl.hidden = false;
+    return;
+  }
+  if (!isFinite(price) || price <= 0) {
+    errEl.textContent = 'Please enter a valid price.';
+    errEl.hidden = false;
+    return;
+  }
+  if (!isFinite(stock) || stock < 0) {
+    errEl.textContent = 'Please enter a valid stock quantity.';
+    errEl.hidden = false;
+    return;
+  }
+  if (!CAT_LABELS[category]) {
+    errEl.textContent = 'Please select a valid category.';
+    errEl.hidden = false;
+    return;
+  }
+  if (!image) {
+    errEl.textContent = 'Please provide a product image URL or upload an image.';
+    errEl.hidden = false;
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'Submitting…';
+
+  try {
+    const docData = {
+      name,
+      category,
+      price,
+      stock,
+      description,
+      image,
+      sellerId: currentUser.uid,
+      sellerEmail: currentUser.email || '',
+      sellerName: sellerDoc?.shopName || currentUser.email || '',
+      // New listings must wait for admin approval
+      approved: false,
+      rejected: false,
+      special: false,
+      rejectionReason: '',
+      breed: $('#pBreed').value.trim() || '',
+      size: $('#pSize').value.trim() || '',
+      temperament: $('#pTemperament').value.trim() || '',
+      water: $('#pWater').value.trim() || '',
+      careLevel: $('#pCareLevel').value.trim() || '',
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    };
+
+    await addDoc(collection(db, COL_PRODUCTS), docData);
+
+    toast('Product submitted for admin approval');
+    $('#productForm').reset();
+    $('#pImagePreviewWrap').hidden = true;
+    uploadedImageData = null;
+
+    await refreshAll();
+    switchTab('products');
+  } catch (err) {
+    console.error('[seller add product]', err);
+    errEl.textContent = 'Failed to save product. Check your connection and try again.';
+    errEl.hidden = false;
+    btn.disabled = false;
+    btn.textContent = 'Submit for Approval';
+  }
+});
+
+/* ---------- EDIT PRODUCT ---------- */
+let editingId = null;
+
+function openEditModal(id) {
+  const p = myProducts.find(x => x.id === id);
+  if (!p) return;
+  editingId = id;
+  $('#editId').value = id;
+  $('#editName').value = p.name || '';
+  $('#editCategory').value = p.category || 'freshwater';
+  $('#editPrice').value = p.price || 0;
+  $('#editStock').value = p.stock ?? 0;
+  $('#editDescription').value = p.description || '';
+  $('#editImageUrl').value = p.image || '';
+  $('#editBreed').value = p.breed || '';
+  $('#editSize').value = p.size || '';
+  $('#editTemperament').value = p.temperament || '';
+  $('#editWater').value = p.water || '';
+  $('#editCareLevel').value = p.careLevel || '';
+  $('#editError').hidden = true;
+
+  $('#editModal').classList.add('open');
+  $('#editModal').setAttribute('aria-hidden', 'false');
+}
+
+$('#editProductForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!editingId) return;
+  const errEl = $('#editError');
+  const btn = $('#editSaveBtn');
+  errEl.hidden = true;
+
+  const name = $('#editName').value.trim();
+  const category = $('#editCategory').value;
+  const price = Number($('#editPrice').value);
+  const stock = Number($('#editStock').value);
+  const description = $('#editDescription').value.trim();
+  const image = $('#editImageUrl').value.trim();
+
+  if (!name || !description) {
+    errEl.textContent = 'Name and description are required.';
+    errEl.hidden = false;
+    return;
+  }
+  if (!isFinite(price) || price <= 0) {
+    errEl.textContent = 'Enter a valid price.';
+    errEl.hidden = false;
+    return;
+  }
+  if (!isFinite(stock) || stock < 0) {
+    errEl.textContent = 'Enter a valid stock quantity.';
+    errEl.hidden = false;
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'Saving…';
+
+  try {
+    // Editing re-submits for approval to keep admin control
+    await updateDoc(doc(db, COL_PRODUCTS, editingId), {
+      name,
+      category,
+      price,
+      stock,
+      description,
+      image: image || PLACEHOLDER_IMG,
+      breed: $('#editBreed').value.trim() || '',
+      size: $('#editSize').value.trim() || '',
+      temperament: $('#editTemperament').value.trim() || '',
+      water: $('#editWater').value.trim() || '',
+      careLevel: $('#editCareLevel').value.trim() || '',
+      approved: false,
+      rejected: false,
+      rejectionReason: '',
+      updatedAt: serverTimestamp()
+    });
+
+    toast('Product updated and re-submitted for approval');
+    closeEditModal();
+    await refreshAll();
+  } catch (err) {
+    console.error('[seller edit]', err);
+    errEl.textContent = 'Update failed. Try again.';
+    errEl.hidden = false;
+    btn.disabled = false;
+    btn.textContent = 'Save Changes';
+  }
+});
+
+function closeEditModal() {
+  $('#editModal').classList.remove('open');
+  $('#editModal').setAttribute('aria-hidden', 'true');
+  editingId = null;
+}
+
+async function deleteProduct(id) {
+  const p = myProducts.find(x => x.id === id);
+  if (!p) return;
+  if (!confirm(`Delete "${p.name || 'this product'}" permanently?`)) return;
+  try {
+    await deleteDoc(doc(db, COL_PRODUCTS, id));
+    toast('Product deleted');
+    await refreshAll();
+  } catch (err) {
+    console.error(err);
+    toast('Delete failed');
+  }
+}
+
+/* ---------- ORDERS TABLE ---------- */
+function renderOrdersTable() {
+  const wrap = $('#ordersTableWrap');
+  if (!wrap) return;
+
+  if (!myOrders.length) {
+    wrap.innerHTML = `<div class="empty-state"><h3>No orders yet</h3><p>Orders containing your products will show here.</p></div>`;
+    return;
+  }
+
+  const sorted = [...myOrders].sort((a, b) => ts(b) - ts(a));
+
+  wrap.innerHTML = `
+    <table class="data">
+      <thead>
+        <tr>
+          <th>Order</th>
+          <th>Customer</th>
+          <th>My Items</th>
+          <th>Total</th>
+          <th>Payment</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${sorted.map(o => {
+          const myIds = new Set(myProducts.map(p => p.id));
+          const myItems = Array.isArray(o.items)
+            ? o.items.filter(it => myIds.has(it.productId))
+            : [];
+          const myTotal = myItems.reduce((s, it) =>
+            s + (Number(it.price) || 0) * (Number(it.qty) || 0), 0);
+
+          return `
+            <tr>
+              <td>#${esc(String(o.id).slice(0, 8).toUpperCase())}</td>
+              <td>
+                ${esc(o.customer?.name || '—')}<br>
+                <small style="color:var(--text-muted)">${esc(o.customer?.phone || '')}</small><br>
+                <small style="color:var(--text-muted)">${esc(o.customer?.city || '')}</small>
+              </td>
+              <td>
+                ${myItems.length
+                  ? myItems.map(it => `${esc(it.name || 'Item')} × ${it.qty}`).join('<br>')
+                  : `<span style="color:var(--text-muted)">—</span>`}
+              </td>
+              <td><strong>Rs ${npr(myTotal || o.total)}</strong></td>
+              <td>
+                ${esc((o.paymentMethod || 'cod').toUpperCase())}
+                ${o.paymentVerified ? `<span class="badge badge--approved" style="margin-left:4px">Paid</span>` : ''}
+              </td>
+              <td>
+                <select data-order-status="${esc(o.id)}" style="padding:6px 8px;border-radius:8px;border:1px solid var(--border-strong);font-size:0.8rem">
+                  ${['pending', 'confirmed', 'shipped', 'delivered', 'cancelled'].map(s =>
+                    `<option value="${s}" ${(o.status || 'pending') === s ? 'selected' : ''}>${s}</option>`
+                  ).join('')}
+                </select>
+              </td>
+              <td>
+                <button class="btn btn-ghost btn-sm" data-view-order="${esc(o.id)}">Details</button>
+              </td>
+            </tr>`;
+        }).join('')}
+      </tbody>
+    </table>`;
+
+  wrap.querySelectorAll('[data-order-status]').forEach(sel => {
+    sel.addEventListener('change', async () => {
+      const id = sel.dataset.orderStatus;
+      try {
+        await updateDoc(doc(db, COL_ORDERS, id), {
+          status: sel.value,
+          updatedAt: serverTimestamp()
+        });
+        toast('Order status updated');
+        await refreshAll();
+      } catch (err) {
+        console.error(err);
+        toast('Failed to update status');
+      }
+    });
+  });
+
+  wrap.querySelectorAll('[data-view-order]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const o = myOrders.find(x => x.id === btn.dataset.viewOrder);
+      if (o) showOrderDetails(o);
+    });
+  });
+}
+
+function showOrderDetails(o) {
+  const items = (o.items || []).map(it =>
+    `<li>${esc(it.name || 'Item')} × ${it.qty} — Rs ${npr(it.price)}</li>`
+  ).join('');
+
+  alert(
+    `Order #${String(o.id).slice(0, 8).toUpperCase()}\n\n` +
+    `Customer: ${o.customer?.name || '—'}\n` +
+    `Phone: ${o.customer?.phone || '—'}\n` +
+    `Address: ${o.customer?.address || '—'}, ${o.customer?.city || ''}\n` +
+    `Notes: ${o.customer?.notes || '—'}\n\n` +
+    `Items:\n${items.replace(/<\/li>/g, '\n').replace(/<li>/g, '')}\n` +
+    `Total: Rs ${npr(o.total)}\n` +
+    `Payment: ${(o.paymentMethod || 'cod').toUpperCase()}`
+  );
+}
+
+/* ---------- EARNINGS & WITHDRAWALS ---------- */
+function computeEarnings() {
+  const myIds = new Set(myProducts.map(p => p.id));
+  let totalSales = 0;
+
+  myOrders.forEach(o => {
+    if (o.status === 'cancelled') return;
+    if (Array.isArray(o.items)) {
+      o.items.forEach(it => {
+        if (myIds.has(it.productId)) {
+          totalSales += (Number(it.price) || 0) * (Number(it.qty) || 0);
+        }
+      });
+    } else if (o.sellerId === currentUser?.uid) {
+      totalSales += Number(o.total) || 0;
+    }
+  });
+
+  const paidOut = myWithdrawals
+    .filter(w => w.status === 'paid' || w.status === 'approved')
+    .reduce((s, w) => s + (Number(w.amount) || 0), 0);
+
+  return { totalSales, paidOut, available: Math.max(0, totalSales - paidOut) };
+}
+
+function renderEarnings() {
+  const { totalSales, paidOut, available } = computeEarnings();
+  $('#earnTotalSales').textContent = `Rs ${npr(totalSales)}`;
+  $('#earnPaidOut').textContent = `Rs ${npr(paidOut)}`;
+  $('#earnAvailable').textContent = `Rs ${npr(available)}`;
+}
+
+$('#withdrawForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!currentUser) return;
+
+  const amount = Number($('#wAmount').value);
+  const method = $('#wMethod').value;
+  const account = $('#wAccount').value.trim();
+  const { available } = computeEarnings();
+
+  if (!isFinite(amount) || amount <= 0) return toast('Enter a valid amount');
+  if (amount > available) return toast('Amount exceeds available balance');
+  if (!account) return toast('Enter account details');
+
+  try {
+    await addDoc(collection(db, COL_WITHDRAWALS), {
+      sellerId: currentUser.uid,
+      sellerEmail: currentUser.email || '',
+      sellerShop: sellerDoc?.shopName || '',
+      amount,
+      method,
+      account,
+      status: 'pending',
+      createdAt: serverTimestamp()
+    });
+    toast('Withdrawal request submitted');
+    $('#withdrawForm').reset();
+    await refreshAll();
+  } catch (err) {
+    console.error(err);
+    toast('Failed to submit request');
+  }
+});
+
+function renderWithdrawalsTable() {
+  const wrap = $('#withdrawalsTableWrap');
+  if (!wrap) return;
+  if (!myWithdrawals.length) {
+    wrap.innerHTML = ` class="empty-state"><h3>No withdrawals yet</h3><p>Your withdrawal requests will appear here.</p></div>`;
+    return;
+  }
+  const sorted = [...myWithdrawals].sort((a, b) => ts(b) - ts(a));
+  wrap.innerHTML = `
+    <table class="data">
+      <thead><tr><th>Date</th><th>Amount</th><th>Method</th><th>Account</th><th>Status</th></tr></thead>
+      <tbody>
+        ${sorted.map(w => {
+          const st = String(w.status || 'pending').toLowerCase();
+          const badge = st === 'paid' || st === 'approved'
+            ? `<span class="badge badge--approved">${esc(st)}</span>`
+            : st === 'rejected'
+              ? `<span class="badge badge--rejected">Rejected</span>`
+              : `<span class="badge badge--pending">Pending</span>`;
+          return `
+            <tr>
+              <td>${new Date(ts(w)).toLocaleDateString()}</td>
+              <td><strong>Rs ${npr(w.amount)}</strong></td>
+              <td>${esc(w.method || '—')}</td>
+              <td>${esc(w.account || '—')}</td>
+              <td>${badge}</td>
+            </tr>`;
+        }).join('')}
+      </tbody>
+    </table>`;
+}
+
+/* ---------- PROFILE ---------- */
+$('#profileForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!currentUser) return;
+  const shopName = $('#profShop').value.trim();
+  const name = $('#profName').value.trim();
+  const phone = $('#profPhone').value.trim();
+
+  try {
+    await setDoc(doc(db, COL_SELLERS, currentUser.uid), {
+      uid: currentUser.uid,
+      email: currentUser.email || '',
+      shopName,
+      name,
+      phone,
+      status: sellerDoc?.status || 'active',
+      updatedAt: serverTimestamp()
+    }, { merge: true });
+
+    sellerDoc = { ...(sellerDoc || {}), shopName, name, phone };
+    $('#sidebarShop').textContent = shopName || '—';
+    toast('Profile saved');
+  } catch (err) {
+    console.error(err);
+    toast('Failed to save profile');
+  }
+});
+
+/* ---------- MODAL CLOSERS ---------- */
+$$('[data-close-modal]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const modal = btn.closest('.modal');
+    if (modal?.id === 'editModal') closeEditModal();
+    else modal?.classList.remove('open');
+  });
+});
+$('#editModal')?.addEventListener('click', (e) => {
+  if (e.target === $('#editModal')) closeEditModal();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeEditModal();
+    closeSidebarMobile();
+  }
+});
+document.querySelectorAll('input[type="password"]').forEach(input => {
+  const wrap = document.createElement('div');
+  wrap.className = 'password-wrap';
+  input.parentNode.insertBefore(wrap, input);
+  wrap.appendChild(input);
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'password-toggle';
+  btn.textContent = '👁️';
+  btn.setAttribute('aria-label', 'Show password');
+  wrap.appendChild(btn);
+
+  btn.addEventListener('click', () => {
+    const isHidden = input.type === 'password';
+    input.type = isHidden ? 'text' : 'password';
+    btn.textContent = isHidden ? '🙈' : '👁️';
+    btn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+  });
+});
+</script>
+</body>
+</html>
