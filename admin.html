@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — ABI Fish Pets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+
+<!-- ==================== AUTH SCREEN ==================== -->
+<div class="auth-screen" id="authScreen">
+  <div class="auth-card">
+    <div class="auth-brand">
+    <div class="auth-brand__mark auth-brand__mark--logo">
+  <img src="logo1.png" alt="ABI Fish Pets Logo">
+</div>
+      <div class="auth-brand__text">
+        ABI Fish Pets
+        <small>Admin Panel</small>
+      </div>
+    </div>
+    <h1>Admin Sign In</h1>
+    <p class="sub">Sign in with your admin account to manage marketplace products, sellers, orders and Special Products.</p>
+
+    <form id="authForm" novalidate>
+      <div class="form-group">
+        <label for="authEmail">Admin Email</label>
+        <input id="authEmail" type="email" required autocomplete="email" placeholder="admin@example.com">
+      </div>
+      <div class="form-group">
+        <label for="authPassword">Password</label>
+        <input id="authPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="Enter password">
+      </div>
+
+      <div id="authError" class="badge badge--rejected" style="width:100%;justify-content:center;padding:10px 12px;border-radius:10px;margin-bottom:12px" hidden></div>
+
+      <button type="submit" class="btn btn-primary btn-block" id="authSubmitBtn">Sign In</button>
+    </form>
+  </div>
+</div>
+
+<!-- ==================== APP SHELL ==================== -->
+<div class="app-shell" id="appShell" hidden>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar__brand">
+      <div class="sidebar__brand-mark auth-brand__mark--logo">
+  <img src="logo1.png" alt="ABI Fish Pets Logo">
+</div>
+      <div class="sidebar__brand-text">
+        ABI Fish Pets
+        <small>Admin Control</small>
+      </div>
+    </div>
+
+    <button class="sidebar__link active" data-tab="overview">📊 Overview</button>
+    <button class="sidebar__link" data-tab="products">📦 Products &amp; Approvals</button>
+    <button class="sidebar__link" data-tab="special">⭐ Special Products</button>
+    <button class="sidebar__link" data-tab="orders">🧾 Orders</button>
+    <button class="sidebar__link" data-tab="sellers">🏪 Sellers</button>
+    <button class="sidebar__link" data-tab="customers">👥 Customers</button>
+    <button class="sidebar__link" data-tab="withdrawals">💰 Withdrawals</button>
+    <button class="sidebar__link" data-tab="activity">📈 Marketplace Activity</button>
+
+    <div class="sidebar__spacer"></div>
+    <a class="sidebar__link" href="index.html">🏠 View Customer Site</a>
+    <div class="sidebar__user">
+      <strong id="sidebarEmail">—</strong>
+      <span>Administrator</span>
+    </div>
+    <button class="sidebar__link" id="signOutBtn">🚪 Sign Out</button>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar__left">
+        <button class="topbar__menu" id="sidebarToggle" aria-label="Menu">☰</button>
+        <div class="topbar__title" id="topbarTitle">Overview</div>
+      </div>
+      <div class="topbar__actions">
+        <a href="index.html" class="btn btn-ghost btn-sm">↗ Marketplace</a>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- ============ TAB: OVERVIEW ============ -->
+      <section id="tab-overview">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-card__label">Total Products</div>
+            <div class="stat-card__value" id="ovTotalProducts">0</div>
+            <div class="stat-card__sub">All listings</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__label">Pending Approval</div>
+            <div class="stat-card__value" id="ovPending">0</div>
+            <div class="stat-card__sub">Needs review</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__label">Approved Products</div>
+            <div class="stat-card__value" id="ovApproved">0</div>
+            <div class="stat-card__sub">Visible publicly</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__label">Special Products</div>
+            <div class="stat-card__value" id="ovSpecial">0</div>
+            <div class="stat-card__sub">Featured on homepage</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__label">Total Orders</div>
+            <div class="stat-card__value" id="ovOrders">0</div>
+            <div class="stat-card__sub">All time</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__label">Order Revenue</div>
+            <div class="stat-card__value" id="ovRevenue">Rs 0</div>
+            <div class="stat-card__sub">Excluding cancelled</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__label">Sellers</div>
+            <div class="stat-card__value" id="ovSellers">0</div>
+            <div class="stat-card__sub">Registered</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__label">Customers</div>
+            <div class="stat-card__value" id="ovCustomers">0</div>
+            <div class="stat-card__sub">Known accounts</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel__head">
+            <div class="panel__title">Pending Products to Review</div>
+            <button class="btn btn-ghost btn-sm" data-goto="products">Review all →</button>
+          </div>
+          <div class="panel__body" id="ovPendingList"></div>
+        </div>
+      </section>
+
+      <!-- ============ TAB: PRODUCTS & APPROVALS ============ -->
+      <section id="tab-products" hidden>
+        <div class="panel">
+          <div class="panel__head">
+            <div class="panel__title">Products &amp; Approvals</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <select id="adminCatFilter" class="panel-search" style="min-width:170px">
+                <option value="all">All categories</option>
+                <option value="freshwater">Freshwater Fish</option>
+                <option value="birds">birds</option>
+                <option value="equipment">Aquarium Equipment</option>
+                <option value="food">Food &amp; Accessories</option>
+              </select>
+              <input id="adminProductSearch" class="panel-search" type="search" placeholder="Search products…">
+            </div>
+          </div>
+          <div class="tabs" style="padding:14px 20px 0">
+            <button class="tab active" data-pfilter="all">All</button>
+            <button class="tab" data-pfilter="pending">Pending</button>
+            <button class="tab" data-pfilter="approved">Approved</button>
+            <button class="tab" data-pfilter="rejected">Rejected</button>
+            <button class="tab" data-pfilter="special">★ Special</button>
+          </div>
+          <div class="panel__body">
+            <div class="table-wrap" id="adminProductsWrap"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TAB: SPECIAL PRODUCTS ============ -->
+      <section id="tab-special" hidden>
+        <div class="panel">
+          <div class="panel__head">
+            <div class="panel__title">⭐ Special Products (Homepage Feature)</div>
+          </div>
+          <div class="panel__body">
+            <p style="font-size:0.86rem;color:var(--text-2);margin-bottom:16px">
+              Toggle ★ on any <strong>approved</strong> product to show it in the homepage
+              <strong>~ Special Products ~ Monthly Offers</strong> section. Pending products cannot be featured.
+            </p>
+            <div class="table-wrap" id="specialProductsWrap"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TAB: ORDERS ============ -->
+      <section id="tab-orders" hidden>
+        <div class="panel">
+          <div class="panel__head">
+            <div class="panel__title">All Orders</div>
+            <input id="orderSearch" class="panel-search" type="search" placeholder="Search order #, customer, phone…">
+          </div>
+          <div class="panel__body">
+            <div class="table-wrap" id="adminOrdersWrap"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TAB: SELLERS ============ -->
+      <section id="tab-sellers" hidden>
+        <div class="panel">
+          <div class="panel__head">
+            <div class="panel__title">Sellers</div>
+          </div>
+          <div class="panel__body">
+            <div class="table-wrap" id="adminSellersWrap"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TAB: CUSTOMERS ============ -->
+      <section id="tab-customers" hidden>
+        <div class="panel">
+          <div class="panel__head">
+            <div class="panel__title">Customers</div>
+          </div>
+          <div class="panel__body">
+            <div class="table-wrap" id="adminCustomersWrap"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TAB: WITHDRAWALS ============ -->
+      <section id="tab-withdrawals" hidden>
+        <div class="panel">
+          <div class="panel__head">
+            <div class="panel__title">Withdrawal Requests</div>
+          </div>
+          <div class="panel__body">
+            <div class="table-wrap" id="adminWithdrawalsWrap"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TAB: ACTIVITY ============ -->
+      <section id="tab-activity" hidden>
+        <div class="panel">
+          <div class="panel__head">
+            <div class="panel__title">Recent Marketplace Activity</div>
+          </div>
+          <div class="panel__body">
+            <div id="activityFeed"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ==================== EDIT PRODUCT MODAL ==================== -->
+<div class="modal" id="adminEditModal" aria-hidden="true">
+  <div class="modal__panel">
+    <div class="modal__head">
+      <div class="modal__title">Edit Product</div>
+      <button class="modal__close" data-close-modal>✕</button>
+    </div>
+    <div class="modal__body">
+      <form id="adminEditForm" novalidate>
+        <input type="hidden" id="aeId">
+        <div class="form-group">
+          <label for="aeName">Product Name *</label>
+          <input id="aeName" type="text" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="aeCategory">Category *</label>
+            <select id="aeCategory" required>
+              <option value="freshwater">Freshwater Fish</option>
+              <option value="birds">birds</option>
+              <option value="equipment">Aquarium Equipment</option>
+              <option value="food">Food &amp; Accessories</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="aePrice">Price (NPR) *</label>
+            <input id="aePrice" type="number" min="0" step="1" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="aeStock">Stock *</label>
+            <input id="aeStock" type="number" min="0" step="1" required>
+          </div>
+          <div class="form-group">
+            <label for="aeImage">Image URL *</label>
+            <input id="aeImage" type="url" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="aeDescription">Description *</label>
+          <textarea id="aeDescription" required></textarea>
+        </div>
+        <div id="aeError" class="badge badge--rejected" style="width:100%;justify-content:center;padding:10px;border-radius:10px;margin:8px 0" hidden></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button type="submit" class="btn btn-primary" id="aeSaveBtn">Save Changes</button>
+          <button type="button" class="btn btn-ghost" data-close-modal>Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== REJECT MODAL ==================== -->
+<div class="modal" id="rejectModal" aria-hidden="true">
+  <div class="modal__panel" style="max-width:460px">
+    <div class="modal__head">
+      <div class="modal__title">Reject Product</div>
+      <button class="modal__close" data-close-modal>✕</button>
+    </div>
+    <div class="modal__body">
+      <form id="rejectForm">
+        <input type="hidden" id="rejectId">
+        <div class="form-group">
+          <label for="rejectReason">Rejection Reason *</label>
+          <textarea id="rejectReason" required placeholder="Explain why this product is rejected (seller will see this)"></textarea>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button type="submit" class="btn btn-danger">Reject Product</button>
+          <button type="button" class="btn btn-ghost" data-close-modal>Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module">
+/* ============================================================
+   ABI FISH PETS — Admin Panel Script
+   Uses existing Firebase project via firebase-config.js
+   ============================================================ */
+
+import { initializeApp, getApps, getApp }
+  from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import {
+  getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut
+} from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+import {
+  getFirestore, collection, doc, getDoc, getDocs,
+  updateDoc, deleteDoc, query, where, serverTimestamp
+} from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+import { firebaseConfig } from './firebase-config.js';
+
+const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+/* ← CHANGE IF NEEDED: collection names in your project */
+const COL_PRODUCTS    = 'products';
+const COL_ORDERS      = 'orders';
+const COL_SELLERS     = 'sellers';
+const COL_USERS       = 'users';
+const COL_WITHDRAWALS = 'withdrawals';
+const COL_ADMINS      = 'admins';
+
+/* Optional allowlist fallback if `admins` collection is not set up yet.
+   ← ADD your admin email(s) here if needed, OR create admins/{uid} doc.
+   Never leave an empty array in production without Firestore rules. */
+const ADMIN_EMAIL_FALLBACK = [];
+
+const CAT_LABELS = {
+  freshwater: 'Freshwater Fish',
+  birds:  'birds',
+  equipment:  'Aquarium Equipment',
+  food:       'Food & Accessories'
+};
+
+const PLACEHOLDER_IMG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+    <rect width="400" height="300" fill="#eaf4fb"/>
+    <text x="50%" y="50%" text-anchor="middle" fill="#8299ab" font-size="16" font-family="Arial">No Image</text>
+  </svg>`
+);
+
+/* ---------- STATE ---------- */
+let currentUser = null;
+let products = [];
+let orders = [];
+let sellers = [];
+let customers = [];
+let withdrawals = [];
+
+let productFilter = 'all';
+let productSearch = '';
+let categoryFilter = 'all';
+let orderSearch = '';
+
+/* ---------- UTILS ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c =>
+  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const npr = (n) => (Number(n) || 0).toLocaleString('en-IN', { maximumFractionDigits: 0 });
+
+let toastTimer;
+function toast(msg) {
+  const el = $('#toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+}
+
+function ts(o) {
+  if (o?.createdAt?.seconds) return o.createdAt.seconds * 1000;
+  if (o?.createdAt) return new Date(o.createdAt).getTime() || 0;
+  return 0;
+}
+
+/* ---------- SAFE COLLECTION FETCH ---------- */
+async function fetchCollection(name) {
+  try {
+    const snap = await getDocs(collection(db, name));
+    return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  } catch (err) {
+    console.warn(`[admin] fetch ${name} failed:`, err);
+    return [];
+  }
+}
+
+/* ---------- ADMIN AUTH CHECK ---------- */
+async function isAdminUser(user) {
+  if (!user) return false;
+
+  // 1. Check admins/{uid} document
+  try {
+    const adminDoc = await getDoc(doc(db, COL_ADMINS, user.uid));
+    if (adminDoc.exists()) return true;
+  } catch (err) {
+    console.warn('[admin] admins doc check failed:', err);
+  }
+
+  // 2. Check users/{uid}.role === 'admin'
+  try {
+    const userDoc = await getDoc(doc(db, COL_USERS, user.uid));
+    if (userDoc.exists() && userDoc.data().role === 'admin') return true;
+  } catch (err) {
+    console.warn('[admin] users role check failed:', err);
+  }
+
+  // 3. Fallback allowlist (optional)
+  if (ADMIN_EMAIL_FALLBACK.length && ADMIN_EMAIL_FALLBACK.includes(user.email)) {
+    return true;
+  }
+
+  return false;
+}
+
+/* ---------- AUTH ---------- */
+$('#authForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const errEl = $('#authError');
+  const btn = $('#authSubmitBtn');
+  errEl.hidden = true;
+
+  const email = $('#authEmail').value.trim();
+  const password = $('#authPassword').value;
+  if (!email || !password) {
+    errEl.textContent = 'Please enter email and password.';
+    errEl.hidden = false;
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'Signing in…';
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+  } catch (err) {
+    console.error('[admin auth]', err);
+    const code = err?.code || '';
+    let msg = 'Sign in failed.';
+    if (code === 'auth/invalid-credential' || code === 'auth/wrong-password') msg = 'Invalid email or password.';
+    else if (code === 'auth/user-not-found') msg = 'No account with this email.';
+    else if (code === 'auth/invalid-email') msg = 'Invalid email address.';
+    else if (code === 'auth/too-many-requests') msg = 'Too many attempts. Try again later.';
+
+    errEl.textContent = msg;
+    errEl.hidden = false;
+    btn.disabled = false;
+    btn.textContent = 'Sign In';
+  }
+});
+
+$('#signOutBtn').addEventListener('click', async () => {
+  await signOut(auth);
+});
+
+/* ---------- AUTH STATE ---------- */
+let suppressAuthMsg = false;
+let authInitialized = false;
+
+function showAuth(msg) {
+  $('#authScreen').hidden = false;
+  $('#appShell').hidden = true;
+  const errEl = $('#authError');
+  if (msg) {
+    errEl.textContent = msg;
+    errEl.hidden = false;
+  } else {
+    errEl.hidden = true;   // page load huda koi error dekhAUDaina
+  }
+  $('#authSubmitBtn').disabled = false;
+  $('#authSubmitBtn').textContent = 'Sign In';
+}
+
+onAuthStateChanged(auth, async (user) => {
+  if (!user) {
+    currentUser = null;
+    if (!suppressAuthMsg) {
+      showAuth();          // chupchap login screen matra dekhAau
+    }
+    suppressAuthMsg = false;
+    authInitialized = true;
+    return;
+  }
+
+  const ok = await isAdminUser(user);
+
+  if (!ok) {
+    suppressAuthMsg = true;
+    showAuth(
+      `"${user.email}" lai admin access chhaina. Firestore ma admins/${user.uid} document banaunu, ` +
+      `wa admin.html ma ADMIN_EMAIL_FALLBACK ma email add garnu.`
+    );
+    await signOut(auth);   // signOut le feri null fire garcha, tara suppressAuthMsg le message bachAuncha
+    return;
+  }
+
+  authInitialized = true;
+  currentUser = user;
+  $('#authScreen').hidden = true;
+  $('#appShell').hidden = false;
+  $('#sidebarEmail').textContent = user.email || '—';
+  await refreshAll();
+});
+/* ---------- REFRESH ALL ---------- */
+async function refreshAll() {
+  products = await fetchCollection(COL_PRODUCTS);
+  orders = await fetchCollection(COL_ORDERS);
+  sellers = await fetchCollection(COL_SELLERS);
+  withdrawals = await fetchCollection(COL_WITHDRAWALS);
+  customers = await fetchCollection(COL_USERS);
+
+  // Add unique customers from orders if users collection is empty
+  const seen = new Set(customers.map(c => c.email || c.id));
+  orders.forEach(o => {
+    const email = o.userEmail || o.customer?.email;
+    if (email && !seen.has(email)) {
+      seen.add(email);
+      customers.push({
+        id: 'order_' + o.id,
+        email,
+        name: o.customer?.name || '',
+        phone: o.customer?.phone || '',
+        source: 'order'
+      });
+    }
+  });
+
+  renderOverview();
+  renderProductsTable();
+  renderSpecialProducts();
+  renderOrdersTable();
+  renderSellersTable();
+  renderCustomersTable();
+  renderWithdrawalsTable();
+  renderActivity();
+}
+
+/* ---------- NAVIGATION ---------- */
+function switchTab(tab) {
+  $$('.sidebar__link[data-tab]').forEach(b => {
+    b.classList.toggle('active', b.dataset.tab === tab);
+  });
+  ['overview','products','special','orders','sellers','customers','withdrawals','activity'].forEach(id => {
+    const el = document.getElementById('tab-' + id);
+    if (el) el.hidden = id !== tab;
+  });
+  const titles = {
+    overview: 'Overview',
+    products: 'Products & Approvals',
+    special: 'Special Products',
+    orders: 'Orders',
+    sellers: 'Sellers',
+    customers: 'Customers',
+    withdrawals: 'Withdrawals',
+    activity: 'Marketplace Activity'
+  };
+  $('#topbarTitle').textContent = titles[tab] || tab;
+  closeSidebarMobile();
+  window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
+$$('.sidebar__link[data-tab]').forEach(btn => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+});
+$$('[data-goto]').forEach(btn => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.goto));
+});
+
+function openSidebarMobile() {
+  $('#sidebar').classList.add('open');
+  $('#sidebarBackdrop').classList.add('show');
+}
+function closeSidebarMobile() {
+  $('#sidebar').classList.remove('open');
+  $('#sidebarBackdrop').classList.remove('show');
+}
+$('#sidebarToggle').addEventListener('click', openSidebarMobile);
+$('#sidebarBackdrop').addEventListener('click', closeSidebarMobile);
+
+/* ---------- OVERVIEW ---------- */
+function renderOverview() {
+  const total = products.length;
+  const pending = products.filter(p => p.approved !== true && p.rejected !== true).length;
+  const approved = products.filter(p => p.approved === true).length;
+  const special = products.filter(p => p.approved === true && p.special === true).length;
+
+  const revenue = orders
+    .filter(o => String(o.status || '').toLowerCase() !== 'cancelled')
+    .reduce((s, o) => s + (Number(o.total) || 0), 0);
+
+  $('#ovTotalProducts').textContent = total;
+  $('#ovPending').textContent = pending;
+  $('#ovApproved').textContent = approved;
+  $('#ovSpecial').textContent = special;
+  $('#ovOrders').textContent = orders.length;
+  $('#ovRevenue').textContent = `Rs ${npr(revenue)}`;
+  $('#ovSellers').textContent = sellers.length;
+  $('#ovCustomers').textContent = customers.length;
+
+  const wrap = $('#ovPendingList');
+  const pendingList = products
+    .filter(p => p.approved !== true && p.rejected !== true)
+    .sort((a, b) => ts(b) - ts(a))
+    .slice(0, 6);
+
+  if (!pendingList.length) {
+    wrap.innerHTML = `<div class="empty-state"><h3>All caught up</h3><p>No products are waiting for approval.</p></div>`;
+    return;
+  }
+
+  wrap.innerHTML = `
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th>Product</th><th>Seller</th><th>Category</th><th>Price</th><th>Actions</th></tr></thead>
+        <tbody>
+          ${pendingList.map(p => `
+            <tr>
+              <td>
+                <div class="cell-product">
+                  <img src="${esc(p.image || PLACEHOLDER_IMG)}" alt="">
+                  <div><div class="cell-product__name">${esc(p.name || 'Untitled')}</div></div>
+                </div>
+              </td>
+              <td>${esc(p.sellerEmail || p.sellerName || p.sellerId || '—')}</td>
+              <td>${esc(CAT_LABELS[p.category] || p.category || '—')}</td>
+              <td><strong>Rs ${npr(p.price)}</strong></td>
+              <td>
+                <div class="row-actions">
+                  <button class="btn btn-success btn-sm" data-approve="${esc(p.id)}">Approve</button>
+                  <button class="btn btn-danger btn-sm" data-reject="${esc(p.id)}">Reject</button>
+                </div>
+              </td>
+            </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>`;
+
+  bindPendingActions(wrap);
+}
+
+function bindPendingActions(root) {
+  root.querySelectorAll('[data-approve]').forEach(b => {
+    b.addEventListener('click', () => approveProduct(b.dataset.approve));
+  });
+  root.querySelectorAll('[data-reject]').forEach(b => {
+    b.addEventListener('click', () => openRejectModal(b.dataset.reject));
+  });
+}
+
+/* ---------- PRODUCTS & APPROVALS ---------- */
+function renderProductsTable() {
+  const wrap = $('#adminProductsWrap');
+  if (!wrap) return;
+
+  let list = [...products].sort((a, b) => ts(b) - ts(a));
+
+  if (productFilter === 'pending') {
+    list = list.filter(p => p.approved !== true && p.rejected !== true);
+  } else if (productFilter === 'approved') {
+    list = list.filter(p => p.approved === true);
+  } else if (productFilter === 'rejected') {
+    list = list.filter(p => p.rejected === true);
+  } else if (productFilter === 'special') {
+    list = list.filter(p => p.approved === true && p.special === true);
+  }
+
+  if (categoryFilter !== 'all') {
+    list = list.filter(p => p.category === categoryFilter);
+  }
+
+  if (productSearch.trim()) {
+    const q = productSearch.trim().toLowerCase();
+    list = list.filter(p =>
+      `${p.name || ''} ${p.sellerEmail || ''} ${p.category || ''} ${p.description || ''}`
+        .toLowerCase().includes(q)
+    );
+  }
+
+  if (!list.length) {
+    wrap.innerHTML = `<div class="empty-state"><h3>No products match</h3><p>Change filters or search query.</p></div>`;
+    return;
+  }
+
+  wrap.innerHTML = `
+    <table class="data">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Seller</th>
+          <th>Category</th>
+          <th>Price</th>
+          <th>Stock</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${list.map(p => {
+          const stock = Number(p.stock) || 0;
+          const statusHtml = p.approved === true
+            ? `<span class="badge badge--approved">Approved</span>`
+            : p.rejected === true
+              ? `<span class="badge badge--rejected">Rejected</span>`
+              : `<span class="badge badge--pending">Pending</span>`;
+          const specialHtml = p.special === true
+            ? `<span class="badge badge--special" style="margin-left:4px">★ Special</span>`
+            : '';
+
+          return `
+            <tr>
+              <td>
+                <div class="cell-product">
+                  <img src="${esc(p.image || PLACEHOLDER_IMG)}" alt="">
+                  <div>
+                    <div class="cell-product__name">${esc(p.name || 'Untitled')}</div>
+                    <div class="cell-product__sub">${esc(String(p.id).slice(0, 8))}</div>
+                  </div>
+                </div>
+              </td>
+              <td>${esc(p.sellerEmail || p.sellerName || p.sellerId || '—')}</td>
+              <td>${esc(CAT_LABELS[p.category] || p.category || '—')}</td>
+              <td><strong>Rs ${npr(p.price)}</strong></td>
+              <td>${stock > 0 ? `<span class="badge badge--stock-in">${stock}</span>` : `<span class="badge badge--stock-out">0</span>`}</td>
+              <td>${statusHtml}${specialHtml}</td>
+              <td>
+                <div class="row-actions">
+                  ${p.approved !== true ? `<button class="btn btn-success btn-sm" data-approve="${esc(p.id)}">Approve</button>` : ''}
+                  ${p.approved === true ? `<button class="btn btn-warn btn-sm" data-reject="${esc(p.id)}">Reject</button>` : ''}
+                  ${p.approved === true ? `<button class="btn btn-ghost btn-sm" data-special="${esc(p.id)}">${p.special ? 'Un-feature' : '★ Feature'}</button>` : ''}
+                  <button class="btn btn-ghost btn-sm" data-edit="${esc(p.id)}">Edit</button>
+                  <button class="btn btn-danger btn-sm" data-delete="${esc(p.id)}">Delete</button>
+                </div>
+              </td>
+            </tr>`;
+        }).join('')}
+      </tbody>
+    </table>`;
+
+  bindPendingActions(wrap);
+
+  wrap.querySelectorAll('[data-special]').forEach(b => {
+    b.addEventListener('click', () => toggleSpecial(b.dataset.special));
+  });
+  wrap.querySelectorAll('[data-edit]').forEach(b => {
+    b.addEventListener('click', () => openEditModal(b.dataset.edit));
+  });
+  wrap.querySelectorAll('[data-delete]').forEach(b => {
+    b.addEventListener('click', () => deleteProduct(b.dataset.delete));
+  });
+}
+
+$$('#tab-products .tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    $$('#tab-products .tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    productFilter = tab.dataset.pfilter;
+    renderProductsTable();
+  });
+});
+$('#adminProductSearch')?.addEventListener('input', (e) => {
+  productSearch = e.target.value;
+  renderProductsTable();
+});
+$('#adminCatFilter')?.addEventListener('change', (e) => {
+  categoryFilter = e.target.value;
+  renderProductsTable();
+});
+
+/* ---------- SPECIAL PRODUCTS TAB ---------- */
+function renderSpecialProducts() {
+  const wrap = $('#specialProductsWrap');
+  if (!wrap) return;
+
+  const approved = products
+    .filter(p => p.approved === true)
+    .sort((a, b) => {
+      const sa = a.special === true ? 0 : 1;
+      const sb = b.special === true ? 0 : 1;
+      if (sa !== sb) return sa - sb;
+      return ts(b) - ts(a);
+    });
+
+  if (!approved.length) {
+    wrap.innerHTML = `<div class="empty-state"><h3>No approved products</h3><p>Approve products first to feature them here.</p></div>`;
+    return;
+  }
+
+  wrap.innerHTML = `
+    <table class="data">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Category</th>
+          <th>Price</th>
+          <th>Stock</th>
+          <th>Special on Homepage</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${approved.map(p => `
+          <tr>
+            <td>
+              <div class="cell-product">
+                <img src="${esc(p.image || PLACEHOLDER_IMG)}" alt="">
+                <div><div class="cell-product__name">${esc(p.name || 'Untitled')}</div></div>
+              </div>
+            </td>
+            <td>${esc(CAT_LABELS[p.category] || p.category || '—')}</td>
+            <td><strong>Rs ${npr(p.price)}</strong></td>
+            <td>${Number(p.stock) > 0 ? `In stock (${p.stock})` : 'Out of stock'}</td>
+            <td>
+              <button class="btn btn-sm ${p.special ? 'btn-warn' : 'btn-ghost'}" data-special="${esc(p.id)}">
+                ${p.special ? '★ Special (click to remove)' : '☆ Mark as Special'}
+              </button>
+            </td>
+          </tr>`).join('')}
+      </tbody>
+    </table>`;
+
+  wrap.querySelectorAll('[data-special]').forEach(b => {
+    b.addEventListener('click', () => toggleSpecial(b.dataset.special));
+  });
+}
+
+/* ---------- PRODUCT ACTIONS ---------- */
+async function approveProduct(id) {
+  try {
+    await updateDoc(doc(db, COL_PRODUCTS, id), {
+      approved: true,
+      rejected: false,
+      rejectionReason: '',
+      updatedAt: serverTimestamp()
+    });
+    toast('Product approved');
+    await refreshAll();
+  } catch (err) {
+    console.error(err);
+    toast('Approve failed');
+  }
+}
+
+function openRejectModal(id) {
+  $('#rejectId').value = id;
+  $('#rejectReason').value = '';
+  $('#rejectModal').classList.add('open');
+  $('#rejectModal').setAttribute('aria-hidden', 'false');
+}
+
+$('#rejectForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const id = $('#rejectId').value;
+  const reason = $('#rejectReason').value.trim();
+  if (!reason) return toast('Please provide a reason');
+  try {
+    await updateDoc(doc(db, COL_PRODUCTS, id), {
+      approved: false,
+      rejected: true,
+      special: false,
+      rejectionReason: reason,
+      updatedAt: serverTimestamp()
+    });
+    toast('Product rejected');
+    closeModal('#rejectModal');
+    await refreshAll();
+  } catch (err) {
+    console.error(err);
+    toast('Reject failed');
+  }
+});
+
+async function toggleSpecial(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  if (p.approved !== true) {
+    toast('Only approved products can be featured');
+    return;
+  }
+  try {
+    await updateDoc(doc(db, COL_PRODUCTS, id), {
+      special: !p.special,
+      updatedAt: serverTimestamp()
+    });
+    toast(!p.special ? 'Featured in Special Products' : 'Removed from Special Products');
+    await refreshAll();
+  } catch (err) {
+    console.error(err);
+    toast('Failed to update');
+  }
+}
+
+async function deleteProduct(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  if (!confirm(`Delete "${p.name || 'product'}" permanently? This cannot be undone.`)) return;
+  try {
+    await deleteDoc(doc(db, COL_PRODUCTS, id));
+    toast('Product deleted');
+    await refreshAll();
+  } catch (err) {
+    console.error(err);
+    toast('Delete failed');
+  }
+}
+
+/* ---------- EDIT PRODUCT MODAL ---------- */
+let editingId = null;
+
+function openEditModal(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  editingId = id;
+  $('#aeId').value = id;
+  $('#aeName').value = p.name || '';
+  $('#aeCategory').value = p.category || 'freshwater';
+  $('#aePrice').value = p.price || 0;
+  $('#aeStock').value = p.stock ?? 0;
+  $('#aeImage').value = p.image || '';
+  $('#aeDescription').value = p.description || '';
+  $('#aeError').hidden = true;
+  $('#adminEditModal').classList.add('open');
+  $('#adminEditModal').setAttribute('aria-hidden', 'false');
+}
+
+$('#adminEditForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!editingId) return;
+  const errEl = $('#aeError');
+  const btn = $('#aeSaveBtn');
+  errEl.hidden = true;
+
+  const name = $('#aeName').value.trim();
+  const category = $('#aeCategory').value;
+  const price = Number($('#aePrice').value);
+  const stock = Number($('#aeStock').value);
+  const image = $('#aeImage').value.trim();
+  const description = $('#aeDescription').value.trim();
+
+  if (!name || !description || !image) {
+    errEl.textContent = 'Name, description, and image URL are required.';
+    errEl.hidden = false;
+    return;
+  }
+  if (!isFinite(price) || price < 0) {
+    errEl.textContent = 'Enter a valid price.';
+    errEl.hidden = false;
+    return;
+  }
+  if (!isFinite(stock) || stock < 0) {
+    errEl.textContent = 'Enter valid stock.';
+    errEl.hidden = false;
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'Saving…';
+  try {
+    await updateDoc(doc(db, COL_PRODUCTS, editingId), {
+      name, category, price, stock, image, description,
+      updatedAt: serverTimestamp()
+    });
+    toast('Product updated');
+    closeModal('#adminEditModal');
+    await refreshAll();
+  } catch (err) {
+    console.error(err);
+    errEl.textContent = 'Update failed.';
+    errEl.hidden = false;
+    btn.disabled = false;
+    btn.textContent = 'Save Changes';
+  }
+});
+
+/* ---------- ORDERS ---------- */
+function renderOrdersTable() {
+  const wrap = $('#adminOrdersWrap');
+  if (!wrap) return;
+
+  let list = [...orders].sort((a, b) => ts(b) - ts(a));
+  if (orderSearch.trim()) {
+    const q = orderSearch.trim().toLowerCase();
+    list = list.filter(o =>
+      `${o.id} ${o.customer?.name || ''} ${o.customer?.phone || ''} ${o.userEmail || ''}`
+        .toLowerCase().includes(q)
+    );
+  }
+
+  if (!list.length) {
+    wrap.innerHTML = `<div class="empty-state"><h3>No orders</h3><p>Orders placed by customers will appear here.</p></div>`;
+    return;
+  }
+
+  wrap.innerHTML = `
+    <table class="data">
+      <thead>
+        <tr>
+          <th>Order</th>
+          <th>Customer</th>
+          <th>Items</th>
+          <th>Total</th>
+          <th>Payment</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${list.map(o => {
+          const items = Array.isArray(o.items)
+            ? o.items.map(it => `${esc(it.name || 'Item')} × ${it.qty}`).join('<br>')
+            : '—';
+          const payMethod = (o.paymentMethod || 'cod').toUpperCase();
+          return `
+            <tr>
+              <td>#${esc(String(o.id).slice(0, 8).toUpperCase())}</td>
+              <td>
+                ${esc(o.customer?.name || '—')}<br>
+                <small style="color:var(--text-muted)">${esc(o.customer?.phone || '')}</small><br>
+                <small style="color:var(--text-muted)">${esc(o.customer?.address || '')}, ${esc(o.customer?.city || '')}</small>
+              </td>
+              <td>${items}</td>
+              <td><strong>Rs ${npr(o.total)}</strong></td>
+              <td>
+                ${payMethod}
+                ${o.paymentVerified ? `<span class="badge badge--approved" style="margin-left:4px">Paid</span>` : ''}
+                ${payMethod === 'QR' && !o.paymentVerified
+                  ? `<button class="btn btn-ghost btn-sm" style="margin-top:4px" data-verify-pay="${esc(o.id)}">Mark Paid</button>`
+                  : ''}
+              </td>
+              <td>
+                <select data-order-status="${esc(o.id)}" style="padding:6px 8px;border-radius:8px;border:1px solid var(--border-strong);font-size:0.8rem">
+                  ${['pending','confirmed','shipped','delivered','cancelled'].map(s =>
+                    `<option value="${s}" ${(o.status || 'pending') === s ? 'selected' : ''}>${s}</option>`
+                  ).join('')}
+                </select>
+              </td>
+              <td>
+                <button class="btn btn-ghost btn-sm" data-order-view="${esc(o.id)}">View</button>
+              </td>
+            </tr>`;
+        }).join('')}
+      </tbody>
+    </table>`;
+
+  wrap.querySelectorAll('[data-order-status]').forEach(sel => {
+    sel.addEventListener('change', async () => {
+      try {
+        await updateDoc(doc(db, COL_ORDERS, sel.dataset.orderStatus), {
+          status: sel.value,
+          updatedAt: serverTimestamp()
+        });
+        toast('Order status updated');
+        await refreshAll();
+      } catch (err) {
+        toast('Failed to update');
+      }
+    });
+  });
+  wrap.querySelectorAll('[data-verify-pay]').forEach(b => {
+    b.addEventListener('click', async () => {
+      try {
+        await updateDoc(doc(db, COL_ORDERS, b.dataset.verifyPay), {
+          paymentVerified: true,
+          updatedAt: serverTimestamp()
+        });
+        toast('Marked as paid');
+        await refreshAll();
+      } catch (err) {
+        toast('Failed');
+      }
+    });
+  });
+  wrap.querySelectorAll('[data-order-view]').forEach(b => {
+    b.addEventListener('click', () => {
+      const o = orders.find(x => x.id === b.dataset.orderView);
+      if (!o) return;
+      const lines = (o.items || []).map(it => `${it.name} × ${it.qty} — Rs ${npr(it.price)}`).join('\n');
+      alert(
+        `Order #${String(o.id).slice(0, 8).toUpperCase()}\n\n` +
+        `Customer: ${o.customer?.name || '—'}\n` +
+        `Phone: ${o.customer?.phone || '—'}\n` +
+        `Address: ${o.customer?.address || '—'}, ${o.customer?.city || ''}\n` +
+        `Notes: ${o.customer?.notes || '—'}\n\n` +
+        `Items:\n${lines}\n\n` +
+        `Total: Rs ${npr(o.total)}\n` +
+        `Payment: ${(o.paymentMethod || 'cod').toUpperCase()}` +
+        (o.paymentVerified ? ' (Paid)' : '')
+      );
+    });
+  });
+}
+$('#orderSearch')?.addEventListener('input', (e) => {
+  orderSearch = e.target.value;
+  renderOrdersTable();
+});
+
+/* ---------- SELLERS ---------- */
+function renderSellersTable() {
+  const wrap = $('#adminSellersWrap');
+  if (!wrap) return;
+  if (!sellers.length) {
+    wrap.innerHTML = `<div class="empty-state"><h3>No sellers yet</h3><p>Sellers who register through seller.html will show here.</p></div>`;
+    return;
+  }
+  const countMap = {};
+  products.forEach(p => {
+    if (p.sellerId) countMap[p.sellerId] = (countMap[p.sellerId] || 0) + 1;
+  });
+
+  wrap.innerHTML = `
+    <table class="data">
+      <thead>
+        <tr><th>Shop</th><th>Email</th><th>Phone</th><th>Products</th><th>Status</th><th>Action</th></tr>
+      </thead>
+      <tbody>
+        ${sellers.map(s => {
+          const status = s.status || 'active';
+          return `
+            <tr>
+              <td><strong>${esc(s.shopName || '—')}</strong><br><small style="color:var(--text-muted)">${esc(s.name || '')}</small></td>
+              <td>${esc(s.email || '—')}</td>
+              <td>${esc(s.phone || '—')}</td>
+              <td>${countMap[s.id] || 0}</td>
+              <td>${status === 'active'
+                ? `<span class="badge badge--approved">Active</span>`
+                : `<span class="badge badge--rejected">${esc(status)}</span>`}</td>
+              <td>
+                <button class="btn btn-ghost btn-sm" data-toggle-seller="${esc(s.id)}" data-status="${esc(status)}">
+                  ${status === 'active' ? 'Suspend' : 'Activate'}
+                </button>
+              </td>
+            </tr>`;
+        }).join('')}
+      </tbody>
+    </table>`;
+
+  wrap.querySelectorAll('[data-toggle-seller]').forEach(b => {
+    b.addEventListener('click', async () => {
+      const newStatus = b.dataset.status === 'active' ? 'suspended' : 'active';
+      try {
+        await updateDoc(doc(db, COL_SELLERS, b.dataset.toggleSeller), { status: newStatus });
+        toast(`Seller ${newStatus}`);
+        await refreshAll();
+      } catch (err) {
+        toast('Failed to update seller');
+      }
+    });
+  });
+}
+
+/* ---------- CUSTOMERS ---------- */
+function renderCustomersTable() {
+  const wrap = $('#adminCustomersWrap');
+  if (!wrap) return;
+  if (!customers.length) {
+    wrap.innerHTML = `<div class="empty-state"><h3>No customers yet</h3><p>Customer accounts and order contacts will appear here.</p></div>`;
+    return;
+  }
+  const orderCount = {};
+  orders.forEach(o => {
+    const key = o.userEmail || o.customer?.email || o.userId;
+    if (key) orderCount[key] = (orderCount[key] || 0) + 1;
+  });
+
+  wrap.innerHTML = `
+    <table class="data">
+      <thead><tr><th>Customer</th><th>Email</th><th>Phone</th><th>Orders</th></tr></thead>
+      <tbody>
+        ${customers.map(c => {
+          const key = c.email || c.uid || c.id;
+          return `
+            <tr>
+              <td>${esc(c.name || c.displayName || '—')}</td>
+              <td>${esc(c.email || '—')}</td>
+              <td>${esc(c.phone || c.phoneNumber || '—')}</td>
+              <td>${orderCount[key] || 0}</td>
+            </tr>`;
+        }).join('')}
+      </tbody>
+    </table>`;
+}
+
+/* ---------- WITHDRAWALS ---------- */
+function renderWithdrawalsTable() {
+  const wrap = $('#adminWithdrawalsWrap');
+  if (!wrap) return;
+  if (!withdrawals.length) {
+    wrap.innerHTML = `<div class="empty-state"><h3>No withdrawal requests</h3><p>Requests submitted from the seller panel will show here.</p></div>`;
+    return;
+  }
+  const sorted = [...withdrawals].sort((a, b) => ts(b) - ts(a));
+  wrap.innerHTML = `
+    <table class="data">
+      <thead>
+        <tr><th>Date</th><th>Seller</th><th>Amount</th><th>Method</th><th>Account</th><th>Status</th><th>Action</th></tr>
+      </thead>
+      <tbody>
+        ${sorted.map(w => {
+          const st = String(w.status || 'pending').toLowerCase();
+          const badge = st === 'paid' || st === 'approved'
+            ? `<span class="badge badge--approved">${esc(st)}</span>`
+            : st === 'rejected'
+              ? `<span class="badge badge--rejected">Rejected</span>`
+              : `<span class="badge badge--pending">Pending</span>`;
+          return `
+            <tr>
+              <td>${new Date(ts(w)).toLocaleDateString()}</td>
+              <td>${esc(w.sellerShop || w.sellerEmail || w.sellerId || '—')}</td>
+              <td><strong>Rs ${npr(w.amount)}</strong></td>
+              <td>${esc(w.method || '—')}</td>
+              <td>${esc(w.account || '—')}</td>
+              <td>${badge}</td>
+              <td>
+                <div class="row-actions">
+                  ${st === 'pending' ? `<button class="btn btn-success btn-sm" data-withdraw-action="paid" data-id="${esc(w.id)}">Mark Paid</button>` : ''}
+                  ${st === 'pending' ? `<button class="btn btn-danger btn-sm" data-withdraw-action="rejected" data-id="${esc(w.id)}">Reject</button>` : ''}
+                </div>
+              </td>
+            </tr>`;
+        }).join('')}
+      </tbody>
+    </table>`;
+
+  wrap.querySelectorAll('[data-withdraw-action]').forEach(b => {
+    b.addEventListener('click', async () => {
+      try {
+        await updateDoc(doc(db, COL_WITHDRAWALS, b.dataset.id), {
+          status: b.dataset.withdrawAction,
+          updatedAt: serverTimestamp()
+        });
+        toast('Withdrawal updated');
+        await refreshAll();
+      } catch (err) {
+        toast('Failed to update');
+      }
+    });
+  });
+}
+
+/* ---------- ACTIVITY FEED ---------- */
+function renderActivity() {
+  const wrap = $('#activityFeed');
+  if (!wrap) return;
+
+  const events = [];
+
+  products.slice(0, 15).forEach(p => {
+    events.push({
+      time: ts(p),
+      icon: '📦',
+      text: `Product "${p.name || 'Untitled'}" — ${p.approved ? 'Approved' : p.rejected ? 'Rejected' : 'Pending'}`,
+      sub: p.sellerEmail || p.sellerId || ''
+    });
+  });
+
+  orders.slice(0, 15).forEach(o => {
+    events.push({
+      time: ts(o),
+      icon: '🧾',
+      text: `Order #${String(o.id).slice(0, 8).toUpperCase()} — ${o.status || 'pending'} — Rs ${npr(o.total)}`,
+      sub: o.customer?.name || o.userEmail || ''
+    });
+  });
+
+  withdrawals.slice(0, 10).forEach(w => {
+    events.push({
+      time: ts(w),
+      icon: '💰',
+      text: `Withdrawal Rs ${npr(w.amount)} — ${w.status || 'pending'}`,
+      sub: w.sellerShop || w.sellerEmail || ''
+    });
+  });
+
+  events.sort((a, b) => b.time - a.time);
+
+  if (!events.length) {
+    wrap.innerHTML = `<div class="empty-state"><h3>No activity yet</h3><p>Marketplace events will show here as they happen.</p></div>`;
+    return;
+  }
+
+  wrap.innerHTML = events.slice(0, 40).map(e => `
+    <div style="display:flex;gap:12px;padding:12px 4px;border-bottom:1px solid var(--border)">
+      <div style="font-size:1.2rem;flex-shrink:0">${e.icon}</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-weight:600;font-size:0.88rem;color:var(--text)">${esc(e.text)}</div>
+        <div style="font-size:0.76rem;color:var(--text-muted);margin-top:2px">${esc(e.sub || '')}</div>
+      </div>
+      <div style="font-size:0.74rem;color:var(--text-muted);white-space:nowrap">${new Date(e.time || Date.now()).toLocaleDateString()}</div>
+    </div>
+  `).join('');
+}
+
+/* ---------- MODAL HELPERS ---------- */
+function closeModal(sel) {
+  const m = document.querySelector(sel);
+  if (!m) return;
+  m.classList.remove('open');
+  m.setAttribute('aria-hidden', 'true');
+  if (sel === '#adminEditModal') editingId = null;
+}
+
+$$('[data-close-modal]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const modal = btn.closest('.modal');
+    if (modal) {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      if (modal.id === 'adminEditModal') editingId = null;
+    }
+  });
+});
+
+$$('.modal').forEach(modal => {
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+  });
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    $$('.modal.open').forEach(m => {
+      m.classList.remove('open');
+      m.setAttribute('aria-hidden', 'true');
+    });
+    closeSidebarMobile();
+  }
+});
+document.querySelectorAll('input[type="password"]').forEach(input => {
+  const wrap = document.createElement('div');
+  wrap.className = 'password-wrap';
+  input.parentNode.insertBefore(wrap, input);
+  wrap.appendChild(input);
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'password-toggle';
+  btn.textContent = '👁️';
+  btn.setAttribute('aria-label', 'Show password');
+  wrap.appendChild(btn);
+
+  btn.addEventListener('click', () => {
+    const isHidden = input.type === 'password';
+    input.type = isHidden ? 'text' : 'password';
+    btn.textContent = isHidden ? '🙈' : '👁️';
+    btn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+  });
+});
+</script>
+</body>
+</html>
